@@ -1,12 +1,12 @@
 <https://w3id.org/ontomim> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
 <https://w3id.org/ontomim> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/ontomim/1.1> .
-<https://w3id.org/ontomim> <http://purl.org/dc/terms/abstract> "OntoMIM describes 32 common active ingredients classified according to the ATC classification, 33 real medicinal products and 30 drug-drug interactions from the French ANSM thesaurus (September 2023), with their severity, mechanism and effect. Five SWRL rules infer the conflicts of a prescription (interaction, contraindication related to the patient's condition, allergy, duplicate active ingredient) and defined classes classify prescriptions. Active ingredients are linked to Wikidata (skos:exactMatch). Academic demonstration: not intended for clinical decision-making."@en .
-<https://w3id.org/ontomim> <http://purl.org/dc/terms/abstract> "OntoMIM décrit 32 principes actifs courants, classés selon la classification ATC, 33 médicaments réels et 30 interactions du thésaurus de l'ANSM (septembre 2023), avec leur niveau, leur mécanisme et leur effet. Cinq règles SWRL déduisent les conflits d'une prescription (interaction, contre-indication liée à l'état du patient, allergie, doublon de principe actif) et des classes définies classent les prescriptions. Les principes actifs sont reliés à Wikidata (skos:exactMatch). Démonstration académique, à ne pas utiliser pour une décision clinique."@fr .
+<https://w3id.org/ontomim> <http://purl.org/dc/terms/abstract> "OntoMIM describes 32 common active ingredients classified according to the ATC classification, 33 real medicinal products and 30 drug-drug interactions from the French ANSM thesaurus (September 2023), with their severity, mechanism and effect. Five SWRL rules infer the conflicts of a prescription (interaction, contraindication related to the patient's condition, allergy, duplicate active ingredient) and defined classes classify prescriptions. Active ingredients are linked to Wikidata, ChEBI and the DINTO drug-drug interaction ontology (skos:exactMatch). Academic demonstration: not intended for clinical decision-making."@en .
+<https://w3id.org/ontomim> <http://purl.org/dc/terms/abstract> "OntoMIM décrit 32 principes actifs courants, classés selon la classification ATC, 33 médicaments réels et 30 interactions du thésaurus de l'ANSM (septembre 2023), avec leur niveau, leur mécanisme et leur effet. Cinq règles SWRL déduisent les conflits d'une prescription (interaction, contre-indication liée à l'état du patient, allergie, doublon de principe actif) et des classes définies classent les prescriptions. Les principes actifs sont reliés à Wikidata, à ChEBI et à l'ontologie des interactions DINTO (skos:exactMatch). Démonstration académique, à ne pas utiliser pour une décision clinique."@fr .
 <https://w3id.org/ontomim> <http://purl.org/dc/terms/bibliographicCitation> "MESSADENE A., ZEROUR S. OntoMIM : ontologie des médicaments et des interactions médicamenteuses, version 1.1. Projet de Master 2 SII, 2026. https://w3id.org/ontomim" .
 <https://w3id.org/ontomim> <http://purl.org/dc/terms/created> "2026-11-28" .
 <https://w3id.org/ontomim> <http://purl.org/dc/terms/creator> "Amayes MESSADENE" .
 <https://w3id.org/ontomim> <http://purl.org/dc/terms/creator> "Sofiane ZEROUR" .
-<https://w3id.org/ontomim> <http://purl.org/dc/terms/description> "Version 1.1 : IRI permanente (w3id.org), licence et métadonnées de publication. Les classes, propriétés, individus, restrictions et règles sont ceux de la version 1.0, rendue le 1er décembre 2026 (projet du Master 2 SII, module Ontologies et Web sémantique, construit avec METHONTOLOGY)."@fr .
+<https://w3id.org/ontomim> <http://purl.org/dc/terms/description> "Version 1.1 : IRI permanente (w3id.org), licence et métadonnées de publication, libellés et commentaires des relations inverses, liens vers ChEBI et DINTO. Les axiomes logiques (classes, propriétés, individus, restrictions et règles) sont ceux de la version 1.0, rendue le 1er décembre 2026 (projet du Master 2 SII, module Ontologies et Web sémantique, construit avec METHONTOLOGY)."@fr .
 <https://w3id.org/ontomim> <http://purl.org/dc/terms/issued> "2026-12-01" .
 <https://w3id.org/ontomim> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
 <https://w3id.org/ontomim> <http://purl.org/dc/terms/modified> "2026-12-01" .
@@ -69,6 +69,9 @@
 # http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled
 <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
 # 
+# http://www.w3.org/2004/02/skos/core#closeMatch
+<http://www.w3.org/2004/02/skos/core#closeMatch> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+# 
 # http://www.w3.org/2004/02/skos/core#exactMatch
 <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
 # 
@@ -124,6 +127,8 @@
 # https://w3id.org/ontomim#aPourPrescription
 <https://w3id.org/ontomim#aPourPrescription> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/ontomim#aPourPrescription> <http://www.w3.org/2002/07/owl#inverseOf> <https://w3id.org/ontomim#concernePatient> .
+<https://w3id.org/ontomim#aPourPrescription> <http://www.w3.org/2000/01/rdf-schema#comment> "Inverse de « concerne le patient » : relie un patient aux prescriptions qui lui sont destinées."@fr .
+<https://w3id.org/ontomim#aPourPrescription> <http://www.w3.org/2000/01/rdf-schema#label> "a pour prescription"@fr .
 # 
 # https://w3id.org/ontomim#aPourRisque
 <https://w3id.org/ontomim#aPourRisque> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
@@ -160,6 +165,8 @@
 # https://w3id.org/ontomim#contreIndique
 <https://w3id.org/ontomim#contreIndique> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/ontomim#contreIndique> <http://www.w3.org/2002/07/owl#inverseOf> <https://w3id.org/ontomim#estContreIndiqueEnCas> .
+<https://w3id.org/ontomim#contreIndique> <http://www.w3.org/2000/01/rdf-schema#comment> "Inverse de « est contre-indiqué en cas de » : relie un état clinique aux principes actifs qu'il contre-indique."@fr .
+<https://w3id.org/ontomim#contreIndique> <http://www.w3.org/2000/01/rdf-schema#label> "contre-indique"@fr .
 # 
 # https://w3id.org/ontomim#estAllergiqueA
 <https://w3id.org/ontomim#estAllergiqueA> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
@@ -171,6 +178,8 @@
 # 
 # https://w3id.org/ontomim#estContenuDans
 <https://w3id.org/ontomim#estContenuDans> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ontomim#estContenuDans> <http://www.w3.org/2000/01/rdf-schema#comment> "Inverse de « contient le principe actif » : relie un principe actif aux médicaments qui le contiennent."@fr .
+<https://w3id.org/ontomim#estContenuDans> <http://www.w3.org/2000/01/rdf-schema#label> "est contenu dans"@fr .
 # 
 # https://w3id.org/ontomim#estContreIndiqueEnCas
 <https://w3id.org/ontomim#estContreIndiqueEnCas> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
@@ -181,26 +190,40 @@
 # 
 # https://w3id.org/ontomim#estEtatDe
 <https://w3id.org/ontomim#estEtatDe> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ontomim#estEtatDe> <http://www.w3.org/2000/01/rdf-schema#comment> "Inverse de « a pour état clinique » : relie un état clinique aux patients qui le présentent."@fr .
+<https://w3id.org/ontomim#estEtatDe> <http://www.w3.org/2000/01/rdf-schema#label> "est un état clinique de"@fr .
 # 
 # https://w3id.org/ontomim#estFormeDe
 <https://w3id.org/ontomim#estFormeDe> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ontomim#estFormeDe> <http://www.w3.org/2000/01/rdf-schema#comment> "Inverse de « a pour forme galénique » : relie une forme galénique aux médicaments présentés sous cette forme."@fr .
+<https://w3id.org/ontomim#estFormeDe> <http://www.w3.org/2000/01/rdf-schema#label> "est la forme galénique de"@fr .
 # 
 # https://w3id.org/ontomim#estImpliqueDans
 <https://w3id.org/ontomim#estImpliqueDans> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/ontomim#estImpliqueDans> <http://www.w3.org/2002/07/owl#inverseOf> <https://w3id.org/ontomim#impliquePrincipeActif> .
+<https://w3id.org/ontomim#estImpliqueDans> <http://www.w3.org/2000/01/rdf-schema#comment> "Inverse de « implique le principe actif » : relie un principe actif aux interactions qui le mettent en jeu."@fr .
+<https://w3id.org/ontomim#estImpliqueDans> <http://www.w3.org/2000/01/rdf-schema#label> "est impliqué dans"@fr .
 # 
 # https://w3id.org/ontomim#estPresenteDans
 <https://w3id.org/ontomim#estPresenteDans> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
 <https://w3id.org/ontomim#estPresenteDans> <http://www.w3.org/2002/07/owl#inverseOf> <https://w3id.org/ontomim#presenteInteraction> .
+<https://w3id.org/ontomim#estPresenteDans> <http://www.w3.org/2000/01/rdf-schema#comment> "Inverse de « présente l'interaction » : relie une interaction aux prescriptions dans lesquelles elle est détectée."@fr .
+<https://w3id.org/ontomim#estPresenteDans> <http://www.w3.org/2000/01/rdf-schema#label> "est présente dans"@fr .
 # 
 # https://w3id.org/ontomim#estRisqueDe
 <https://w3id.org/ontomim#estRisqueDe> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ontomim#estRisqueDe> <http://www.w3.org/2000/01/rdf-schema#comment> "Inverse de « a pour risque » : relie un effet indésirable aux interactions qui le font courir."@fr .
+<https://w3id.org/ontomim#estRisqueDe> <http://www.w3.org/2000/01/rdf-schema#label> "est un risque de"@fr .
 # 
 # https://w3id.org/ontomim#estTraitePar
 <https://w3id.org/ontomim#estTraitePar> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ontomim#estTraitePar> <http://www.w3.org/2000/01/rdf-schema#comment> "Inverse de « a pour indication » : relie une pathologie aux principes actifs qui la traitent."@fr .
+<https://w3id.org/ontomim#estTraitePar> <http://www.w3.org/2000/01/rdf-schema#label> "est traité par"@fr .
 # 
 # https://w3id.org/ontomim#figureDans
 <https://w3id.org/ontomim#figureDans> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ontomim#figureDans> <http://www.w3.org/2000/01/rdf-schema#comment> "Inverse de « comporte le médicament » : relie un médicament aux prescriptions qui le comportent."@fr .
+<https://w3id.org/ontomim#figureDans> <http://www.w3.org/2000/01/rdf-schema#label> "figure dans"@fr .
 # 
 # https://w3id.org/ontomim#impliquePrincipeActif
 <https://w3id.org/ontomim#impliquePrincipeActif> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
@@ -247,6 +270,8 @@
 # 
 # https://w3id.org/ontomim#provoqueAllergieChez
 <https://w3id.org/ontomim#provoqueAllergieChez> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ontomim#provoqueAllergieChez> <http://www.w3.org/2000/01/rdf-schema#comment> "Inverse de « est allergique à » : relie un principe actif aux patients qui y sont allergiques."@fr .
+<https://w3id.org/ontomim#provoqueAllergieChez> <http://www.w3.org/2000/01/rdf-schema#label> "provoque une allergie chez"@fr .
 # 
 # 
 # 
@@ -1041,6 +1066,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#AcideAcetylsalicylique> <https://w3id.org/ontomim#codeATC> "N02BA01" .
 <https://w3id.org/ontomim#AcideAcetylsalicylique> <https://w3id.org/ontomim#nomDCI> "acide acétylsalicylique" .
 <https://w3id.org/ontomim#AcideAcetylsalicylique> <http://www.w3.org/2000/01/rdf-schema#label> "acide acétylsalicylique"@fr .
+<https://w3id.org/ontomim#AcideAcetylsalicylique> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_15365> .
 <https://w3id.org/ontomim#AcideAcetylsalicylique> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q18216> .
 # 
 # https://w3id.org/ontomim#Advil
@@ -1079,6 +1105,8 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Amiodarone> <https://w3id.org/ontomim#codeATC> "C01BD01" .
 <https://w3id.org/ontomim#Amiodarone> <https://w3id.org/ontomim#nomDCI> "amiodarone" .
 <https://w3id.org/ontomim#Amiodarone> <http://www.w3.org/2000/01/rdf-schema#label> "amiodarone"@fr .
+<https://w3id.org/ontomim#Amiodarone> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_2663> .
+<https://w3id.org/ontomim#Amiodarone> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/DINTO_DB01118> .
 <https://w3id.org/ontomim#Amiodarone> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q410061> .
 # 
 # https://w3id.org/ontomim#Amoxicilline
@@ -1088,6 +1116,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Amoxicilline> <https://w3id.org/ontomim#codeATC> "J01CA04" .
 <https://w3id.org/ontomim#Amoxicilline> <https://w3id.org/ontomim#nomDCI> "amoxicilline" .
 <https://w3id.org/ontomim#Amoxicilline> <http://www.w3.org/2000/01/rdf-schema#label> "amoxicilline"@fr .
+<https://w3id.org/ontomim#Amoxicilline> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_2676> .
 <https://w3id.org/ontomim#Amoxicilline> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q201928> .
 # 
 # https://w3id.org/ontomim#Angor
@@ -1123,6 +1152,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Atorvastatine> <https://w3id.org/ontomim#codeATC> "C10AA05" .
 <https://w3id.org/ontomim#Atorvastatine> <https://w3id.org/ontomim#nomDCI> "atorvastatine" .
 <https://w3id.org/ontomim#Atorvastatine> <http://www.w3.org/2000/01/rdf-schema#label> "atorvastatine"@fr .
+<https://w3id.org/ontomim#Atorvastatine> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_39548> .
 <https://w3id.org/ontomim#Atorvastatine> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q668093> .
 # 
 # https://w3id.org/ontomim#Bisoprolol
@@ -1132,6 +1162,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Bisoprolol> <https://w3id.org/ontomim#codeATC> "C07AB07" .
 <https://w3id.org/ontomim#Bisoprolol> <https://w3id.org/ontomim#nomDCI> "bisoprolol" .
 <https://w3id.org/ontomim#Bisoprolol> <http://www.w3.org/2000/01/rdf-schema#label> "bisoprolol"@fr .
+<https://w3id.org/ontomim#Bisoprolol> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_3127> .
 <https://w3id.org/ontomim#Bisoprolol> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q412515> .
 # 
 # https://w3id.org/ontomim#Bradycardie
@@ -1169,6 +1200,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Citalopram> <https://w3id.org/ontomim#codeATC> "N06AB04" .
 <https://w3id.org/ontomim#Citalopram> <https://w3id.org/ontomim#nomDCI> "citalopram" .
 <https://w3id.org/ontomim#Citalopram> <http://www.w3.org/2000/01/rdf-schema#label> "citalopram"@fr .
+<https://w3id.org/ontomim#Citalopram> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_3723> .
 <https://w3id.org/ontomim#Citalopram> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q409672> .
 # 
 # https://w3id.org/ontomim#ClamoxylGelule
@@ -1200,6 +1232,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Clarithromycine> <https://w3id.org/ontomim#codeATC> "J01FA09" .
 <https://w3id.org/ontomim#Clarithromycine> <https://w3id.org/ontomim#nomDCI> "clarithromycine" .
 <https://w3id.org/ontomim#Clarithromycine> <http://www.w3.org/2000/01/rdf-schema#label> "clarithromycine"@fr .
+<https://w3id.org/ontomim#Clarithromycine> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_3732> .
 <https://w3id.org/ontomim#Clarithromycine> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q118551> .
 # 
 # https://w3id.org/ontomim#Clopidogrel
@@ -1211,6 +1244,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Clopidogrel> <https://w3id.org/ontomim#codeATC> "B01AC04" .
 <https://w3id.org/ontomim#Clopidogrel> <https://w3id.org/ontomim#nomDCI> "clopidogrel" .
 <https://w3id.org/ontomim#Clopidogrel> <http://www.w3.org/2000/01/rdf-schema#label> "clopidogrel"@fr .
+<https://w3id.org/ontomim#Clopidogrel> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_37941> .
 <https://w3id.org/ontomim#Clopidogrel> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q410237> .
 # 
 # https://w3id.org/ontomim#Codeine
@@ -1222,6 +1256,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Codeine> <https://w3id.org/ontomim#codeATC> "R05DA04" .
 <https://w3id.org/ontomim#Codeine> <https://w3id.org/ontomim#nomDCI> "codéine" .
 <https://w3id.org/ontomim#Codeine> <http://www.w3.org/2000/01/rdf-schema#label> "codéine"@fr .
+<https://w3id.org/ontomim#Codeine> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_16714> .
 <https://w3id.org/ontomim#Codeine> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q174723> .
 # 
 # https://w3id.org/ontomim#Codoliprane
@@ -1312,6 +1347,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Diazepam> <https://w3id.org/ontomim#codeATC> "N05BA01" .
 <https://w3id.org/ontomim#Diazepam> <https://w3id.org/ontomim#nomDCI> "diazépam" .
 <https://w3id.org/ontomim#Diazepam> <http://www.w3.org/2000/01/rdf-schema#label> "diazépam"@fr .
+<https://w3id.org/ontomim#Diazepam> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_49575> .
 <https://w3id.org/ontomim#Diazepam> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q210402> .
 # 
 # https://w3id.org/ontomim#Diclofenac
@@ -1327,6 +1363,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Diclofenac> <https://w3id.org/ontomim#codeATC> "M01AB05" .
 <https://w3id.org/ontomim#Diclofenac> <https://w3id.org/ontomim#nomDCI> "diclofénac" .
 <https://w3id.org/ontomim#Diclofenac> <http://www.w3.org/2000/01/rdf-schema#label> "diclofénac"@fr .
+<https://w3id.org/ontomim#Diclofenac> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_47381> .
 <https://w3id.org/ontomim#Diclofenac> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q244408> .
 # 
 # https://w3id.org/ontomim#Digoxine
@@ -1337,6 +1374,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Digoxine> <https://w3id.org/ontomim#codeATC> "C01AA05" .
 <https://w3id.org/ontomim#Digoxine> <https://w3id.org/ontomim#nomDCI> "digoxine" .
 <https://w3id.org/ontomim#Digoxine> <http://www.w3.org/2000/01/rdf-schema#label> "digoxine"@fr .
+<https://w3id.org/ontomim#Digoxine> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_4551> .
 <https://w3id.org/ontomim#Digoxine> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q422222> .
 # 
 # https://w3id.org/ontomim#DigoxineNativelle
@@ -1369,6 +1407,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Domperidone> <https://w3id.org/ontomim#codeATC> "A03FA03" .
 <https://w3id.org/ontomim#Domperidone> <https://w3id.org/ontomim#nomDCI> "dompéridone" .
 <https://w3id.org/ontomim#Domperidone> <http://www.w3.org/2000/01/rdf-schema#label> "dompéridone"@fr .
+<https://w3id.org/ontomim#Domperidone> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_31515> .
 <https://w3id.org/ontomim#Domperidone> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q424238> .
 # 
 # https://w3id.org/ontomim#DomperidoneBiogaran
@@ -1420,6 +1459,8 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Fluconazole> <https://w3id.org/ontomim#codeATC> "J02AC01" .
 <https://w3id.org/ontomim#Fluconazole> <https://w3id.org/ontomim#nomDCI> "fluconazole" .
 <https://w3id.org/ontomim#Fluconazole> <http://www.w3.org/2000/01/rdf-schema#label> "fluconazole"@fr .
+<https://w3id.org/ontomim#Fluconazole> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_46081> .
+<https://w3id.org/ontomim#Fluconazole> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/DINTO_DB00196> .
 <https://w3id.org/ontomim#Fluconazole> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q411478> .
 # 
 # https://w3id.org/ontomim#Furosemide
@@ -1430,6 +1471,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Furosemide> <https://w3id.org/ontomim#codeATC> "C03CA01" .
 <https://w3id.org/ontomim#Furosemide> <https://w3id.org/ontomim#nomDCI> "furosémide" .
 <https://w3id.org/ontomim#Furosemide> <http://www.w3.org/2000/01/rdf-schema#label> "furosémide"@fr .
+<https://w3id.org/ontomim#Furosemide> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_47426> .
 <https://w3id.org/ontomim#Furosemide> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q388801> .
 # 
 # https://w3id.org/ontomim#Gelule
@@ -1481,6 +1523,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Haloperidol> <https://w3id.org/ontomim#codeATC> "N05AD01" .
 <https://w3id.org/ontomim#Haloperidol> <https://w3id.org/ontomim#nomDCI> "halopéridol" .
 <https://w3id.org/ontomim#Haloperidol> <http://www.w3.org/2000/01/rdf-schema#label> "halopéridol"@fr .
+<https://w3id.org/ontomim#Haloperidol> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_5613> .
 <https://w3id.org/ontomim#Haloperidol> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q251347> .
 # 
 # https://w3id.org/ontomim#Heparine
@@ -1490,6 +1533,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Heparine> <https://w3id.org/ontomim#codeATC> "B01AB01" .
 <https://w3id.org/ontomim#Heparine> <https://w3id.org/ontomim#nomDCI> "héparine" .
 <https://w3id.org/ontomim#Heparine> <http://www.w3.org/2000/01/rdf-schema#label> "héparine"@fr .
+<https://w3id.org/ontomim#Heparine> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_28304> .
 <https://w3id.org/ontomim#Heparine> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q190016> .
 # 
 # https://w3id.org/ontomim#Hypercholesterolemie
@@ -1526,6 +1570,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Ibuprofene> <https://w3id.org/ontomim#codeATC> "M01AE01" .
 <https://w3id.org/ontomim#Ibuprofene> <https://w3id.org/ontomim#nomDCI> "ibuprofène" .
 <https://w3id.org/ontomim#Ibuprofene> <http://www.w3.org/2000/01/rdf-schema#label> "ibuprofène"@fr .
+<https://w3id.org/ontomim#Ibuprofene> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_5855> .
 <https://w3id.org/ontomim#Ibuprofene> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q186969> .
 # 
 # https://w3id.org/ontomim#InfectionBacterienne
@@ -1986,6 +2031,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Lithium> <https://w3id.org/ontomim#codeATC> "N05AN01" .
 <https://w3id.org/ontomim#Lithium> <https://w3id.org/ontomim#nomDCI> "lithium" .
 <https://w3id.org/ontomim#Lithium> <http://www.w3.org/2000/01/rdf-schema#label> "lithium"@fr .
+<https://w3id.org/ontomim#Lithium> <http://www.w3.org/2004/02/skos/core#closeMatch> <http://purl.obolibrary.org/obo/CHEBI_6504> .
 <https://w3id.org/ontomim#Lithium> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q152763> .
 # 
 # https://w3id.org/ontomim#MaladieThromboembolique
@@ -2003,6 +2049,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Metformine> <https://w3id.org/ontomim#codeATC> "A10BA02" .
 <https://w3id.org/ontomim#Metformine> <https://w3id.org/ontomim#nomDCI> "metformine" .
 <https://w3id.org/ontomim#Metformine> <http://www.w3.org/2000/01/rdf-schema#label> "metformine"@fr .
+<https://w3id.org/ontomim#Metformine> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_6801> .
 <https://w3id.org/ontomim#Metformine> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q19484> .
 # 
 # https://w3id.org/ontomim#Methotrexate
@@ -2019,6 +2066,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Methotrexate> <https://w3id.org/ontomim#codeATC> "L04AX03" .
 <https://w3id.org/ontomim#Methotrexate> <https://w3id.org/ontomim#nomDCI> "méthotrexate" .
 <https://w3id.org/ontomim#Methotrexate> <http://www.w3.org/2000/01/rdf-schema#label> "méthotrexate"@fr .
+<https://w3id.org/ontomim#Methotrexate> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_44185> .
 <https://w3id.org/ontomim#Methotrexate> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q422232> .
 # 
 # https://w3id.org/ontomim#Metronidazole
@@ -2031,6 +2079,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Metronidazole> <https://w3id.org/ontomim#codeATC> "P01AB01" .
 <https://w3id.org/ontomim#Metronidazole> <https://w3id.org/ontomim#nomDCI> "métronidazole" .
 <https://w3id.org/ontomim#Metronidazole> <http://www.w3.org/2000/01/rdf-schema#label> "métronidazole"@fr .
+<https://w3id.org/ontomim#Metronidazole> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_6909> .
 <https://w3id.org/ontomim#Metronidazole> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q169569> .
 # 
 # https://w3id.org/ontomim#MicrogranuleALiberationProlongeeEnGelule
@@ -2047,6 +2096,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Morphine> <https://w3id.org/ontomim#codeATC> "N02AA01" .
 <https://w3id.org/ontomim#Morphine> <https://w3id.org/ontomim#nomDCI> "morphine" .
 <https://w3id.org/ontomim#Morphine> <http://www.w3.org/2000/01/rdf-schema#label> "morphine"@fr .
+<https://w3id.org/ontomim#Morphine> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_17303> .
 <https://w3id.org/ontomim#Morphine> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q81225> .
 # 
 # https://w3id.org/ontomim#Natispray
@@ -2090,12 +2140,14 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Paracetamol> <https://w3id.org/ontomim#codeATC> "N02BE01" .
 <https://w3id.org/ontomim#Paracetamol> <https://w3id.org/ontomim#nomDCI> "paracétamol" .
 <https://w3id.org/ontomim#Paracetamol> <http://www.w3.org/2000/01/rdf-schema#label> "paracétamol"@fr .
+<https://w3id.org/ontomim#Paracetamol> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_46195> .
 <https://w3id.org/ontomim#Paracetamol> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q57055> .
 # 
 # https://w3id.org/ontomim#PatientA
 <https://w3id.org/ontomim#PatientA> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
 <https://w3id.org/ontomim#PatientA> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ontomim#Patient> .
 <https://w3id.org/ontomim#PatientA> <https://w3id.org/ontomim#age> "72"^^<http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+<https://w3id.org/ontomim#PatientA> <http://www.w3.org/2000/01/rdf-schema#label> "patient A (fictif)"@fr .
 # 
 # https://w3id.org/ontomim#PatientB
 <https://w3id.org/ontomim#PatientB> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
@@ -2165,6 +2217,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#PrescriptionA> <https://w3id.org/ontomim#comporteMedicament> <https://w3id.org/ontomim#Coumadine> .
 <https://w3id.org/ontomim#PrescriptionA> <https://w3id.org/ontomim#concernePatient> <https://w3id.org/ontomim#PatientA> .
 <https://w3id.org/ontomim#PrescriptionA> <https://w3id.org/ontomim#datePrescription> "2026-11-20"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/ontomim#PrescriptionA> <http://www.w3.org/2000/01/rdf-schema#label> "prescription A (fictive)"@fr .
 # 
 # https://w3id.org/ontomim#PrescriptionB
 <https://w3id.org/ontomim#PrescriptionB> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
@@ -2217,6 +2270,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Ramipril> <https://w3id.org/ontomim#codeATC> "C09AA05" .
 <https://w3id.org/ontomim#Ramipril> <https://w3id.org/ontomim#nomDCI> "ramipril" .
 <https://w3id.org/ontomim#Ramipril> <http://www.w3.org/2000/01/rdf-schema#label> "ramipril"@fr .
+<https://w3id.org/ontomim#Ramipril> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_8774> .
 <https://w3id.org/ontomim#Ramipril> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q412666> .
 # 
 # https://w3id.org/ontomim#Rhabdomyolyse
@@ -2252,6 +2306,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Sertraline> <https://w3id.org/ontomim#codeATC> "N06AB06" .
 <https://w3id.org/ontomim#Sertraline> <https://w3id.org/ontomim#nomDCI> "sertraline" .
 <https://w3id.org/ontomim#Sertraline> <http://www.w3.org/2000/01/rdf-schema#label> "sertraline"@fr .
+<https://w3id.org/ontomim#Sertraline> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_9123> .
 <https://w3id.org/ontomim#Sertraline> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q407617> .
 # 
 # https://w3id.org/ontomim#Sildenafil
@@ -2261,6 +2316,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Sildenafil> <https://w3id.org/ontomim#codeATC> "G04BE03" .
 <https://w3id.org/ontomim#Sildenafil> <https://w3id.org/ontomim#nomDCI> "sildénafil" .
 <https://w3id.org/ontomim#Sildenafil> <http://www.w3.org/2000/01/rdf-schema#label> "sildénafil"@fr .
+<https://w3id.org/ontomim#Sildenafil> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_9139> .
 <https://w3id.org/ontomim#Sildenafil> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q191521> .
 # 
 # https://w3id.org/ontomim#Simvastatine
@@ -2272,6 +2328,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Simvastatine> <https://w3id.org/ontomim#codeATC> "C10AA01" .
 <https://w3id.org/ontomim#Simvastatine> <https://w3id.org/ontomim#nomDCI> "simvastatine" .
 <https://w3id.org/ontomim#Simvastatine> <http://www.w3.org/2000/01/rdf-schema#label> "simvastatine"@fr .
+<https://w3id.org/ontomim#Simvastatine> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_9150> .
 <https://w3id.org/ontomim#Simvastatine> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q670131> .
 # 
 # https://w3id.org/ontomim#Skenan
@@ -2305,6 +2362,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Spironolactone> <https://w3id.org/ontomim#codeATC> "C03DA01" .
 <https://w3id.org/ontomim#Spironolactone> <https://w3id.org/ontomim#nomDCI> "spironolactone" .
 <https://w3id.org/ontomim#Spironolactone> <http://www.w3.org/2000/01/rdf-schema#label> "spironolactone"@fr .
+<https://w3id.org/ontomim#Spironolactone> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_9241> .
 <https://w3id.org/ontomim#Spironolactone> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q422188> .
 # 
 # https://w3id.org/ontomim#Surdosage
@@ -2369,6 +2427,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Tramadol> <https://w3id.org/ontomim#codeATC> "N02AX02" .
 <https://w3id.org/ontomim#Tramadol> <https://w3id.org/ontomim#nomDCI> "tramadol" .
 <https://w3id.org/ontomim#Tramadol> <http://www.w3.org/2000/01/rdf-schema#label> "tramadol"@fr .
+<https://w3id.org/ontomim#Tramadol> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_9648> .
 <https://w3id.org/ontomim#Tramadol> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q407592> .
 # 
 # https://w3id.org/ontomim#Triatec
@@ -2400,6 +2459,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Trinitrine> <https://w3id.org/ontomim#codeATC> "C01DA02" .
 <https://w3id.org/ontomim#Trinitrine> <https://w3id.org/ontomim#nomDCI> "trinitrine" .
 <https://w3id.org/ontomim#Trinitrine> <http://www.w3.org/2000/01/rdf-schema#label> "trinitrine"@fr .
+<https://w3id.org/ontomim#Trinitrine> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_28787> .
 <https://w3id.org/ontomim#Trinitrine> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q162867> .
 # 
 # https://w3id.org/ontomim#TroubleBipolaire
@@ -2469,6 +2529,7 @@ _:genid81 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontomim#Warfarine> <https://w3id.org/ontomim#codeATC> "B01AA03" .
 <https://w3id.org/ontomim#Warfarine> <https://w3id.org/ontomim#nomDCI> "warfarine" .
 <https://w3id.org/ontomim#Warfarine> <http://www.w3.org/2000/01/rdf-schema#label> "warfarine"@fr .
+<https://w3id.org/ontomim#Warfarine> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_10033> .
 <https://w3id.org/ontomim#Warfarine> <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q113368879> .
 # 
 # https://w3id.org/ontomim#Zeclar

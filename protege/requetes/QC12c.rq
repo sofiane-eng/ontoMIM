@@ -1,0 +1,9 @@
+# QC12c : Quels sont les liens des principes actifs vers ChEBI et l'ontologie des interactions DINTO ?
+# Faits interrogés : saisis (version 1.1). DINTO reprend les classes de ChEBI pour les substances.
+PREFIX : <https://w3id.org/ontomim#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+SELECT ?principeActif ?lien ?correspondance WHERE {
+  ?principeActif ?p ?lien .
+  VALUES (?p ?correspondance) { (skos:exactMatch "exacte") (skos:closeMatch "approchée") }
+  FILTER(REGEX(STR(?lien), "^http://purl\\.obolibrary\\.org/obo/"))
+} ORDER BY ?principeActif ?lien

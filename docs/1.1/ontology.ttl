@@ -8,13 +8,13 @@
 
 <https://w3id.org/ontomim> rdf:type owl:Ontology ;
                             owl:versionIRI <https://w3id.org/ontomim/1.1> ;
-                            <http://purl.org/dc/terms/abstract> "OntoMIM describes 32 common active ingredients classified according to the ATC classification, 33 real medicinal products and 30 drug-drug interactions from the French ANSM thesaurus (September 2023), with their severity, mechanism and effect. Five SWRL rules infer the conflicts of a prescription (interaction, contraindication related to the patient's condition, allergy, duplicate active ingredient) and defined classes classify prescriptions. Active ingredients are linked to Wikidata (skos:exactMatch). Academic demonstration: not intended for clinical decision-making."@en ,
-                                                                "OntoMIM décrit 32 principes actifs courants, classés selon la classification ATC, 33 médicaments réels et 30 interactions du thésaurus de l'ANSM (septembre 2023), avec leur niveau, leur mécanisme et leur effet. Cinq règles SWRL déduisent les conflits d'une prescription (interaction, contre-indication liée à l'état du patient, allergie, doublon de principe actif) et des classes définies classent les prescriptions. Les principes actifs sont reliés à Wikidata (skos:exactMatch). Démonstration académique, à ne pas utiliser pour une décision clinique."@fr ;
+                            <http://purl.org/dc/terms/abstract> "OntoMIM describes 32 common active ingredients classified according to the ATC classification, 33 real medicinal products and 30 drug-drug interactions from the French ANSM thesaurus (September 2023), with their severity, mechanism and effect. Five SWRL rules infer the conflicts of a prescription (interaction, contraindication related to the patient's condition, allergy, duplicate active ingredient) and defined classes classify prescriptions. Active ingredients are linked to Wikidata, ChEBI and the DINTO drug-drug interaction ontology (skos:exactMatch). Academic demonstration: not intended for clinical decision-making."@en ,
+                                                                "OntoMIM décrit 32 principes actifs courants, classés selon la classification ATC, 33 médicaments réels et 30 interactions du thésaurus de l'ANSM (septembre 2023), avec leur niveau, leur mécanisme et leur effet. Cinq règles SWRL déduisent les conflits d'une prescription (interaction, contre-indication liée à l'état du patient, allergie, doublon de principe actif) et des classes définies classent les prescriptions. Les principes actifs sont reliés à Wikidata, à ChEBI et à l'ontologie des interactions DINTO (skos:exactMatch). Démonstration académique, à ne pas utiliser pour une décision clinique."@fr ;
                             <http://purl.org/dc/terms/bibliographicCitation> "MESSADENE A., ZEROUR S. OntoMIM : ontologie des médicaments et des interactions médicamenteuses, version 1.1. Projet de Master 2 SII, 2026. https://w3id.org/ontomim" ;
                             <http://purl.org/dc/terms/created> "2026-11-28" ;
                             <http://purl.org/dc/terms/creator> "Amayes MESSADENE" ,
                                                                "Sofiane ZEROUR" ;
-                            <http://purl.org/dc/terms/description> "Version 1.1 : IRI permanente (w3id.org), licence et métadonnées de publication. Les classes, propriétés, individus, restrictions et règles sont ceux de la version 1.0, rendue le 1er décembre 2026 (projet du Master 2 SII, module Ontologies et Web sémantique, construit avec METHONTOLOGY)."@fr ;
+                            <http://purl.org/dc/terms/description> "Version 1.1 : IRI permanente (w3id.org), licence et métadonnées de publication, libellés et commentaires des relations inverses, liens vers ChEBI et DINTO. Les axiomes logiques (classes, propriétés, individus, restrictions et règles) sont ceux de la version 1.0, rendue le 1er décembre 2026 (projet du Master 2 SII, module Ontologies et Web sémantique, construit avec METHONTOLOGY)."@fr ;
                             <http://purl.org/dc/terms/issued> "2026-12-01" ;
                             <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> ;
                             <http://purl.org/dc/terms/modified> "2026-12-01" ;
@@ -86,6 +86,10 @@
 <http://swrl.stanford.edu/ontologies/3.3/swrla.owl#isRuleEnabled> rdf:type owl:AnnotationProperty .
 
 
+###  http://www.w3.org/2004/02/skos/core#closeMatch
+<http://www.w3.org/2004/02/skos/core#closeMatch> rdf:type owl:AnnotationProperty .
+
+
 ###  http://www.w3.org/2004/02/skos/core#exactMatch
 <http://www.w3.org/2004/02/skos/core#exactMatch> rdf:type owl:AnnotationProperty .
 
@@ -136,7 +140,9 @@ owl:differentFrom rdf:type owl:ObjectProperty .
 
 ###  https://w3id.org/ontomim#aPourPrescription
 :aPourPrescription rdf:type owl:ObjectProperty ;
-                   owl:inverseOf :concernePatient .
+                   owl:inverseOf :concernePatient ;
+                   rdfs:comment "Inverse de « concerne le patient » : relie un patient aux prescriptions qui lui sont destinées."@fr ;
+                   rdfs:label "a pour prescription"@fr .
 
 
 ###  https://w3id.org/ontomim#aPourRisque
@@ -177,7 +183,9 @@ owl:differentFrom rdf:type owl:ObjectProperty .
 
 ###  https://w3id.org/ontomim#contreIndique
 :contreIndique rdf:type owl:ObjectProperty ;
-               owl:inverseOf :estContreIndiqueEnCas .
+               owl:inverseOf :estContreIndiqueEnCas ;
+               rdfs:comment "Inverse de « est contre-indiqué en cas de » : relie un état clinique aux principes actifs qu'il contre-indique."@fr ;
+               rdfs:label "contre-indique"@fr .
 
 
 ###  https://w3id.org/ontomim#estAllergiqueA
@@ -190,7 +198,9 @@ owl:differentFrom rdf:type owl:ObjectProperty .
 
 
 ###  https://w3id.org/ontomim#estContenuDans
-:estContenuDans rdf:type owl:ObjectProperty .
+:estContenuDans rdf:type owl:ObjectProperty ;
+                rdfs:comment "Inverse de « contient le principe actif » : relie un principe actif aux médicaments qui le contiennent."@fr ;
+                rdfs:label "est contenu dans"@fr .
 
 
 ###  https://w3id.org/ontomim#estContreIndiqueEnCas
@@ -202,33 +212,47 @@ owl:differentFrom rdf:type owl:ObjectProperty .
 
 
 ###  https://w3id.org/ontomim#estEtatDe
-:estEtatDe rdf:type owl:ObjectProperty .
+:estEtatDe rdf:type owl:ObjectProperty ;
+           rdfs:comment "Inverse de « a pour état clinique » : relie un état clinique aux patients qui le présentent."@fr ;
+           rdfs:label "est un état clinique de"@fr .
 
 
 ###  https://w3id.org/ontomim#estFormeDe
-:estFormeDe rdf:type owl:ObjectProperty .
+:estFormeDe rdf:type owl:ObjectProperty ;
+            rdfs:comment "Inverse de « a pour forme galénique » : relie une forme galénique aux médicaments présentés sous cette forme."@fr ;
+            rdfs:label "est la forme galénique de"@fr .
 
 
 ###  https://w3id.org/ontomim#estImpliqueDans
 :estImpliqueDans rdf:type owl:ObjectProperty ;
-                 owl:inverseOf :impliquePrincipeActif .
+                 owl:inverseOf :impliquePrincipeActif ;
+                 rdfs:comment "Inverse de « implique le principe actif » : relie un principe actif aux interactions qui le mettent en jeu."@fr ;
+                 rdfs:label "est impliqué dans"@fr .
 
 
 ###  https://w3id.org/ontomim#estPresenteDans
 :estPresenteDans rdf:type owl:ObjectProperty ;
-                 owl:inverseOf :presenteInteraction .
+                 owl:inverseOf :presenteInteraction ;
+                 rdfs:comment "Inverse de « présente l'interaction » : relie une interaction aux prescriptions dans lesquelles elle est détectée."@fr ;
+                 rdfs:label "est présente dans"@fr .
 
 
 ###  https://w3id.org/ontomim#estRisqueDe
-:estRisqueDe rdf:type owl:ObjectProperty .
+:estRisqueDe rdf:type owl:ObjectProperty ;
+             rdfs:comment "Inverse de « a pour risque » : relie un effet indésirable aux interactions qui le font courir."@fr ;
+             rdfs:label "est un risque de"@fr .
 
 
 ###  https://w3id.org/ontomim#estTraitePar
-:estTraitePar rdf:type owl:ObjectProperty .
+:estTraitePar rdf:type owl:ObjectProperty ;
+              rdfs:comment "Inverse de « a pour indication » : relie une pathologie aux principes actifs qui la traitent."@fr ;
+              rdfs:label "est traité par"@fr .
 
 
 ###  https://w3id.org/ontomim#figureDans
-:figureDans rdf:type owl:ObjectProperty .
+:figureDans rdf:type owl:ObjectProperty ;
+            rdfs:comment "Inverse de « comporte le médicament » : relie un médicament aux prescriptions qui le comportent."@fr ;
+            rdfs:label "figure dans"@fr .
 
 
 ###  https://w3id.org/ontomim#impliquePrincipeActif
@@ -281,7 +305,9 @@ owl:differentFrom rdf:type owl:ObjectProperty .
 
 
 ###  https://w3id.org/ontomim#provoqueAllergieChez
-:provoqueAllergieChez rdf:type owl:ObjectProperty .
+:provoqueAllergieChez rdf:type owl:ObjectProperty ;
+                      rdfs:comment "Inverse de « est allergique à » : relie un principe actif aux patients qui y sont allergiques."@fr ;
+                      rdfs:label "provoque une allergie chez"@fr .
 
 
 #################################################################
@@ -1061,7 +1087,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
                                  "N02BA01" ;
                         :nomDCI "acide acétylsalicylique" ;
                         rdfs:label "acide acétylsalicylique"@fr ;
-                        <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q18216> .
+                        <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_15365> ,
+                                                                         <http://www.wikidata.org/entity/Q18216> .
 
 
 ###  https://w3id.org/ontomim#Advil
@@ -1103,7 +1130,9 @@ owl:differentFrom rdf:type owl:ObjectProperty .
             :codeATC "C01BD01" ;
             :nomDCI "amiodarone" ;
             rdfs:label "amiodarone"@fr ;
-            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q410061> .
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_2663> ,
+                                                             <http://purl.obolibrary.org/obo/DINTO_DB01118> ,
+                                                             <http://www.wikidata.org/entity/Q410061> .
 
 
 ###  https://w3id.org/ontomim#Amoxicilline
@@ -1113,7 +1142,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
               :codeATC "J01CA04" ;
               :nomDCI "amoxicilline" ;
               rdfs:label "amoxicilline"@fr ;
-              <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q201928> .
+              <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_2676> ,
+                                                               <http://www.wikidata.org/entity/Q201928> .
 
 
 ###  https://w3id.org/ontomim#Angor
@@ -1153,7 +1183,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
                :codeATC "C10AA05" ;
                :nomDCI "atorvastatine" ;
                rdfs:label "atorvastatine"@fr ;
-               <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q668093> .
+               <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_39548> ,
+                                                                <http://www.wikidata.org/entity/Q668093> .
 
 
 ###  https://w3id.org/ontomim#Bisoprolol
@@ -1163,7 +1194,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
             :codeATC "C07AB07" ;
             :nomDCI "bisoprolol" ;
             rdfs:label "bisoprolol"@fr ;
-            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q412515> .
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_3127> ,
+                                                             <http://www.wikidata.org/entity/Q412515> .
 
 
 ###  https://w3id.org/ontomim#Bradycardie
@@ -1204,7 +1236,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
             :codeATC "N06AB04" ;
             :nomDCI "citalopram" ;
             rdfs:label "citalopram"@fr ;
-            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q409672> .
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_3723> ,
+                                                             <http://www.wikidata.org/entity/Q409672> .
 
 
 ###  https://w3id.org/ontomim#ClamoxylGelule
@@ -1238,7 +1271,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
                  :codeATC "J01FA09" ;
                  :nomDCI "clarithromycine" ;
                  rdfs:label "clarithromycine"@fr ;
-                 <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q118551> .
+                 <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_3732> ,
+                                                                  <http://www.wikidata.org/entity/Q118551> .
 
 
 ###  https://w3id.org/ontomim#Clopidogrel
@@ -1250,7 +1284,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
              :codeATC "B01AC04" ;
              :nomDCI "clopidogrel" ;
              rdfs:label "clopidogrel"@fr ;
-             <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q410237> .
+             <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_37941> ,
+                                                              <http://www.wikidata.org/entity/Q410237> .
 
 
 ###  https://w3id.org/ontomim#Codeine
@@ -1262,7 +1297,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
          :codeATC "R05DA04" ;
          :nomDCI "codéine" ;
          rdfs:label "codéine"@fr ;
-         <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q174723> .
+         <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_16714> ,
+                                                          <http://www.wikidata.org/entity/Q174723> .
 
 
 ###  https://w3id.org/ontomim#Codoliprane
@@ -1365,7 +1401,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
           :codeATC "N05BA01" ;
           :nomDCI "diazépam" ;
           rdfs:label "diazépam"@fr ;
-          <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q210402> .
+          <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_49575> ,
+                                                           <http://www.wikidata.org/entity/Q210402> .
 
 
 ###  https://w3id.org/ontomim#Diclofenac
@@ -1381,7 +1418,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
             :codeATC "M01AB05" ;
             :nomDCI "diclofénac" ;
             rdfs:label "diclofénac"@fr ;
-            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q244408> .
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_47381> ,
+                                                             <http://www.wikidata.org/entity/Q244408> .
 
 
 ###  https://w3id.org/ontomim#Digoxine
@@ -1392,7 +1430,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
           :codeATC "C01AA05" ;
           :nomDCI "digoxine" ;
           rdfs:label "digoxine"@fr ;
-          <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q422222> .
+          <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_4551> ,
+                                                           <http://www.wikidata.org/entity/Q422222> .
 
 
 ###  https://w3id.org/ontomim#DigoxineNativelle
@@ -1427,7 +1466,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
              :codeATC "A03FA03" ;
              :nomDCI "dompéridone" ;
              rdfs:label "dompéridone"@fr ;
-             <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q424238> .
+             <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_31515> ,
+                                                              <http://www.wikidata.org/entity/Q424238> .
 
 
 ###  https://w3id.org/ontomim#DomperidoneBiogaran
@@ -1485,7 +1525,9 @@ owl:differentFrom rdf:type owl:ObjectProperty .
              :codeATC "J02AC01" ;
              :nomDCI "fluconazole" ;
              rdfs:label "fluconazole"@fr ;
-             <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q411478> .
+             <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_46081> ,
+                                                              <http://purl.obolibrary.org/obo/DINTO_DB00196> ,
+                                                              <http://www.wikidata.org/entity/Q411478> .
 
 
 ###  https://w3id.org/ontomim#Furosemide
@@ -1496,7 +1538,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
             :codeATC "C03CA01" ;
             :nomDCI "furosémide" ;
             rdfs:label "furosémide"@fr ;
-            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q388801> .
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_47426> ,
+                                                             <http://www.wikidata.org/entity/Q388801> .
 
 
 ###  https://w3id.org/ontomim#Gelule
@@ -1554,7 +1597,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
              :codeATC "N05AD01" ;
              :nomDCI "halopéridol" ;
              rdfs:label "halopéridol"@fr ;
-             <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q251347> .
+             <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_5613> ,
+                                                              <http://www.wikidata.org/entity/Q251347> .
 
 
 ###  https://w3id.org/ontomim#Heparine
@@ -1564,7 +1608,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
           :codeATC "B01AB01" ;
           :nomDCI "héparine" ;
           rdfs:label "héparine"@fr ;
-          <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q190016> .
+          <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_28304> ,
+                                                           <http://www.wikidata.org/entity/Q190016> .
 
 
 ###  https://w3id.org/ontomim#Hypercholesterolemie
@@ -1605,7 +1650,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
             :codeATC "M01AE01" ;
             :nomDCI "ibuprofène" ;
             rdfs:label "ibuprofène"@fr ;
-            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q186969> .
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_5855> ,
+                                                             <http://www.wikidata.org/entity/Q186969> .
 
 
 ###  https://w3id.org/ontomim#InfectionBacterienne
@@ -2105,6 +2151,7 @@ owl:differentFrom rdf:type owl:ObjectProperty .
          :codeATC "N05AN01" ;
          :nomDCI "lithium" ;
          rdfs:label "lithium"@fr ;
+         <http://www.w3.org/2004/02/skos/core#closeMatch> <http://purl.obolibrary.org/obo/CHEBI_6504> ;
          <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q152763> .
 
 
@@ -2124,7 +2171,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
             :codeATC "A10BA02" ;
             :nomDCI "metformine" ;
             rdfs:label "metformine"@fr ;
-            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q19484> .
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_6801> ,
+                                                             <http://www.wikidata.org/entity/Q19484> .
 
 
 ###  https://w3id.org/ontomim#Methotrexate
@@ -2141,7 +2189,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
                        "L04AX03" ;
               :nomDCI "méthotrexate" ;
               rdfs:label "méthotrexate"@fr ;
-              <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q422232> .
+              <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_44185> ,
+                                                               <http://www.wikidata.org/entity/Q422232> .
 
 
 ###  https://w3id.org/ontomim#Metronidazole
@@ -2154,7 +2203,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
                         "P01AB01" ;
                :nomDCI "métronidazole" ;
                rdfs:label "métronidazole"@fr ;
-               <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q169569> .
+               <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_6909> ,
+                                                                <http://www.wikidata.org/entity/Q169569> .
 
 
 ###  https://w3id.org/ontomim#MicrogranuleALiberationProlongeeEnGelule
@@ -2172,7 +2222,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
           :codeATC "N02AA01" ;
           :nomDCI "morphine" ;
           rdfs:label "morphine"@fr ;
-          <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q81225> .
+          <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_17303> ,
+                                                           <http://www.wikidata.org/entity/Q81225> .
 
 
 ###  https://w3id.org/ontomim#Natispray
@@ -2220,13 +2271,15 @@ owl:differentFrom rdf:type owl:ObjectProperty .
              :codeATC "N02BE01" ;
              :nomDCI "paracétamol" ;
              rdfs:label "paracétamol"@fr ;
-             <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q57055> .
+             <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_46195> ,
+                                                              <http://www.wikidata.org/entity/Q57055> .
 
 
 ###  https://w3id.org/ontomim#PatientA
 :PatientA rdf:type owl:NamedIndividual ,
                    :Patient ;
-          :age "72"^^xsd:nonNegativeInteger .
+          :age "72"^^xsd:nonNegativeInteger ;
+          rdfs:label "patient A (fictif)"@fr .
 
 
 ###  https://w3id.org/ontomim#PatientB
@@ -2305,7 +2358,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
                :comporteMedicament :Advil ,
                                    :Coumadine ;
                :concernePatient :PatientA ;
-               :datePrescription "2026-11-20"^^xsd:date .
+               :datePrescription "2026-11-20"^^xsd:date ;
+               rdfs:label "prescription A (fictive)"@fr .
 
 
 ###  https://w3id.org/ontomim#PrescriptionB
@@ -2364,7 +2418,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
           :codeATC "C09AA05" ;
           :nomDCI "ramipril" ;
           rdfs:label "ramipril"@fr ;
-          <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q412666> .
+          <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_8774> ,
+                                                           <http://www.wikidata.org/entity/Q412666> .
 
 
 ###  https://w3id.org/ontomim#Rhabdomyolyse
@@ -2404,7 +2459,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
             :codeATC "N06AB06" ;
             :nomDCI "sertraline" ;
             rdfs:label "sertraline"@fr ;
-            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q407617> .
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_9123> ,
+                                                             <http://www.wikidata.org/entity/Q407617> .
 
 
 ###  https://w3id.org/ontomim#Sildenafil
@@ -2414,7 +2470,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
             :codeATC "G04BE03" ;
             :nomDCI "sildénafil" ;
             rdfs:label "sildénafil"@fr ;
-            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q191521> .
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_9139> ,
+                                                             <http://www.wikidata.org/entity/Q191521> .
 
 
 ###  https://w3id.org/ontomim#Simvastatine
@@ -2426,7 +2483,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
               :codeATC "C10AA01" ;
               :nomDCI "simvastatine" ;
               rdfs:label "simvastatine"@fr ;
-              <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q670131> .
+              <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_9150> ,
+                                                               <http://www.wikidata.org/entity/Q670131> .
 
 
 ###  https://w3id.org/ontomim#Skenan
@@ -2463,7 +2521,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
                 :codeATC "C03DA01" ;
                 :nomDCI "spironolactone" ;
                 rdfs:label "spironolactone"@fr ;
-                <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q422188> .
+                <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_9241> ,
+                                                                 <http://www.wikidata.org/entity/Q422188> .
 
 
 ###  https://w3id.org/ontomim#Surdosage
@@ -2535,7 +2594,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
           :codeATC "N02AX02" ;
           :nomDCI "tramadol" ;
           rdfs:label "tramadol"@fr ;
-          <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q407592> .
+          <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_9648> ,
+                                                           <http://www.wikidata.org/entity/Q407592> .
 
 
 ###  https://w3id.org/ontomim#Triatec
@@ -2569,7 +2629,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
             :codeATC "C01DA02" ;
             :nomDCI "trinitrine" ;
             rdfs:label "trinitrine"@fr ;
-            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q162867> .
+            <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_28787> ,
+                                                             <http://www.wikidata.org/entity/Q162867> .
 
 
 ###  https://w3id.org/ontomim#TroubleBipolaire
@@ -2647,7 +2708,8 @@ owl:differentFrom rdf:type owl:ObjectProperty .
            :codeATC "B01AA03" ;
            :nomDCI "warfarine" ;
            rdfs:label "warfarine"@fr ;
-           <http://www.w3.org/2004/02/skos/core#exactMatch> <http://www.wikidata.org/entity/Q113368879> .
+           <http://www.w3.org/2004/02/skos/core#exactMatch> <http://purl.obolibrary.org/obo/CHEBI_10033> ,
+                                                            <http://www.wikidata.org/entity/Q113368879> .
 
 
 ###  https://w3id.org/ontomim#Zeclar

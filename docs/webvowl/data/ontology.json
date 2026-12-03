@@ -11,6 +11,7 @@
       "swrla" : "http://swrl.stanford.edu/ontologies/3.3/swrla.owl#",
       "xsd" : "http://www.w3.org/2001/XMLSchema#",
       "swrlb" : "http://www.w3.org/2003/11/swrlb#",
+      "obo" : "http://purl.obolibrary.org/obo/",
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
       "swrl" : "http://www.w3.org/2003/11/swrl#",
       "ontomim" : "https://w3id.org/ontomim#",
@@ -27,7 +28,7 @@
     "version" : "1.1",
     "author" : [ "Sofiane ZEROUR", "Amayes MESSADENE" ],
     "description" : {
-      "fr" : "Version 1.1 : IRI permanente (w3id.org), licence et métadonnées de publication. Les classes, propriétés, individus, restrictions et règles sont ceux de la version 1.0, rendue le 1er décembre 2026 (projet du Master 2 SII, module Ontologies et Web sémantique, construit avec METHONTOLOGY)."
+      "fr" : "Version 1.1 : IRI permanente (w3id.org), licence et métadonnées de publication, libellés et commentaires des relations inverses, liens vers ChEBI et DINTO. Les axiomes logiques (classes, propriétés, individus, restrictions et règles) sont ceux de la version 1.0, rendue le 1er décembre 2026 (projet du Master 2 SII, module Ontologies et Web sémantique, construit avec METHONTOLOGY)."
     },
     "labels" : {
       "undefined" : "OntoMIM"
@@ -39,12 +40,12 @@
       "creator" : [ {
         "identifier" : "creator",
         "language" : "undefined",
-        "value" : "Sofiane ZEROUR",
+        "value" : "Amayes MESSADENE",
         "type" : "label"
       }, {
         "identifier" : "creator",
         "language" : "undefined",
-        "value" : "Amayes MESSADENE",
+        "value" : "Sofiane ZEROUR",
         "type" : "label"
       } ],
       "created" : [ {
@@ -53,15 +54,21 @@
         "value" : "2026-11-28",
         "type" : "label"
       } ],
+      "versionInfo" : [ {
+        "identifier" : "versionInfo",
+        "language" : "undefined",
+        "value" : "1.1",
+        "type" : "label"
+      } ],
       "abstract" : [ {
         "identifier" : "abstract",
-        "language" : "en",
-        "value" : "OntoMIM describes 32 common active ingredients classified according to the ATC classification, 33 real medicinal products and 30 drug-drug interactions from the French ANSM thesaurus (September 2023), with their severity, mechanism and effect. Five SWRL rules infer the conflicts of a prescription (interaction, contraindication related to the patient's condition, allergy, duplicate active ingredient) and defined classes classify prescriptions. Active ingredients are linked to Wikidata (skos:exactMatch). Academic demonstration: not intended for clinical decision-making.",
+        "language" : "fr",
+        "value" : "OntoMIM décrit 32 principes actifs courants, classés selon la classification ATC, 33 médicaments réels et 30 interactions du thésaurus de l'ANSM (septembre 2023), avec leur niveau, leur mécanisme et leur effet. Cinq règles SWRL déduisent les conflits d'une prescription (interaction, contre-indication liée à l'état du patient, allergie, doublon de principe actif) et des classes définies classent les prescriptions. Les principes actifs sont reliés à Wikidata, à ChEBI et à l'ontologie des interactions DINTO (skos:exactMatch). Démonstration académique, à ne pas utiliser pour une décision clinique.",
         "type" : "label"
       }, {
         "identifier" : "abstract",
-        "language" : "fr",
-        "value" : "OntoMIM décrit 32 principes actifs courants, classés selon la classification ATC, 33 médicaments réels et 30 interactions du thésaurus de l'ANSM (septembre 2023), avec leur niveau, leur mécanisme et leur effet. Cinq règles SWRL déduisent les conflits d'une prescription (interaction, contre-indication liée à l'état du patient, allergie, doublon de principe actif) et des classes définies classent les prescriptions. Les principes actifs sont reliés à Wikidata (skos:exactMatch). Démonstration académique, à ne pas utiliser pour une décision clinique.",
+        "language" : "en",
+        "value" : "OntoMIM describes 32 common active ingredients classified according to the ATC classification, 33 real medicinal products and 30 drug-drug interactions from the French ANSM thesaurus (September 2023), with their severity, mechanism and effect. Five SWRL rules infer the conflicts of a prescription (interaction, contraindication related to the patient's condition, allergy, duplicate active ingredient) and defined classes classify prescriptions. Active ingredients are linked to Wikidata, ChEBI and the DINTO drug-drug interaction ontology (skos:exactMatch). Academic demonstration: not intended for clinical decision-making.",
         "type" : "label"
       } ],
       "source" : [ {
@@ -72,29 +79,23 @@
       }, {
         "identifier" : "source",
         "language" : "undefined",
-        "value" : "https://ansm.sante.fr/documents/reference/thesaurus-des-interactions-medicamenteuses-1",
+        "value" : "https://base-donnees-publique.medicaments.gouv.fr/",
         "type" : "iri"
       }, {
         "identifier" : "source",
         "language" : "undefined",
-        "value" : "https://base-donnees-publique.medicaments.gouv.fr/",
+        "value" : "https://ansm.sante.fr/documents/reference/thesaurus-des-interactions-medicamenteuses-1",
         "type" : "iri"
-      } ],
-      "versionInfo" : [ {
-        "identifier" : "versionInfo",
-        "language" : "undefined",
-        "value" : "1.1",
-        "type" : "label"
       } ],
       "title" : [ {
         "identifier" : "title",
-        "language" : "fr",
-        "value" : "OntoMIM : ontologie des médicaments et des interactions médicamenteuses",
+        "language" : "en",
+        "value" : "OntoMIM: an ontology of drugs and drug-drug interactions",
         "type" : "label"
       }, {
         "identifier" : "title",
-        "language" : "en",
-        "value" : "OntoMIM: an ontology of drugs and drug-drug interactions",
+        "language" : "fr",
+        "value" : "OntoMIM : ontologie des médicaments et des interactions médicamenteuses",
         "type" : "label"
       } ],
       "seeAlso" : [ {
@@ -121,16 +122,16 @@
         "value" : "2026-12-01",
         "type" : "label"
       } ],
-      "bibliographicCitation" : [ {
-        "identifier" : "bibliographicCitation",
-        "language" : "undefined",
-        "value" : "MESSADENE A., ZEROUR S. OntoMIM : ontologie des médicaments et des interactions médicamenteuses, version 1.1. Projet de Master 2 SII, 2026. https://w3id.org/ontomim",
-        "type" : "label"
-      } ],
       "preferredNamespaceUri" : [ {
         "identifier" : "preferredNamespaceUri",
         "language" : "undefined",
         "value" : "https://w3id.org/ontomim#",
+        "type" : "label"
+      } ],
+      "bibliographicCitation" : [ {
+        "identifier" : "bibliographicCitation",
+        "language" : "undefined",
+        "value" : "MESSADENE A., ZEROUR S. OntoMIM : ontologie des médicaments et des interactions médicamenteuses, version 1.1. Projet de Master 2 SII, 2026. https://w3id.org/ontomim",
         "type" : "label"
       } ],
       "issued" : [ {
@@ -383,7 +384,7 @@
     "id" : "29",
     "type" : "owl:Class"
   }, {
-    "id" : "32",
+    "id" : "31",
     "type" : "owl:Class"
   }, {
     "id" : "22",
@@ -436,6 +437,11 @@
           "identifier" : "exactMatch",
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q412666",
+          "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_8774",
           "type" : "iri"
         } ]
       },
@@ -511,6 +517,11 @@
       "baseIri" : "https://w3id.org/ontomim",
       "annotations" : {
         "exactMatch" : [ {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_28787",
+          "type" : "iri"
+        }, {
           "identifier" : "exactMatch",
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q162867",
@@ -621,13 +632,6 @@
         "fr" : "hypotension"
       }
     }, {
-      "iri" : "https://w3id.org/ontomim#Convulsions",
-      "baseIri" : "https://w3id.org/ontomim",
-      "labels" : {
-        "IRI-based" : "Convulsions",
-        "fr" : "convulsions"
-      }
-    }, {
       "iri" : "https://w3id.org/ontomim#UlcerationDigestive",
       "baseIri" : "https://w3id.org/ontomim",
       "labels" : {
@@ -642,6 +646,13 @@
         "fr" : "dépression respiratoire"
       }
     }, {
+      "iri" : "https://w3id.org/ontomim#Convulsions",
+      "baseIri" : "https://w3id.org/ontomim",
+      "labels" : {
+        "IRI-based" : "Convulsions",
+        "fr" : "convulsions"
+      }
+    }, {
       "iri" : "https://w3id.org/ontomim#ToxiciteHematologique",
       "baseIri" : "https://w3id.org/ontomim",
       "labels" : {
@@ -649,18 +660,18 @@
         "fr" : "toxicité hématologique"
       }
     }, {
-      "iri" : "https://w3id.org/ontomim#TorsadesDePointes",
-      "baseIri" : "https://w3id.org/ontomim",
-      "labels" : {
-        "IRI-based" : "TorsadesDePointes",
-        "fr" : "torsades de pointes"
-      }
-    }, {
       "iri" : "https://w3id.org/ontomim#Hyperkaliemie",
       "baseIri" : "https://w3id.org/ontomim",
       "labels" : {
         "IRI-based" : "Hyperkaliemie",
         "fr" : "hyperkaliémie"
+      }
+    }, {
+      "iri" : "https://w3id.org/ontomim#TorsadesDePointes",
+      "baseIri" : "https://w3id.org/ontomim",
+      "labels" : {
+        "IRI-based" : "TorsadesDePointes",
+        "fr" : "torsades de pointes"
       }
     } ],
     "comment" : {
@@ -816,18 +827,18 @@
         "fr" : "diclofénac + héparine"
       }
     }, {
-      "iri" : "https://w3id.org/ontomim#InteractionDiclofenacIbuprofene",
-      "baseIri" : "https://w3id.org/ontomim",
-      "labels" : {
-        "IRI-based" : "InteractionDiclofenacIbuprofene",
-        "fr" : "diclofénac + ibuprofène"
-      }
-    }, {
       "iri" : "https://w3id.org/ontomim#InteractionAcideAcetylsalicyliqueClopidogrel",
       "baseIri" : "https://w3id.org/ontomim",
       "labels" : {
         "IRI-based" : "InteractionAcideAcetylsalicyliqueClopidogrel",
         "fr" : "acide acétylsalicylique + clopidogrel"
+      }
+    }, {
+      "iri" : "https://w3id.org/ontomim#InteractionDiclofenacIbuprofene",
+      "baseIri" : "https://w3id.org/ontomim",
+      "labels" : {
+        "IRI-based" : "InteractionDiclofenacIbuprofene",
+        "fr" : "diclofénac + ibuprofène"
       }
     } ],
     "comment" : {
@@ -836,11 +847,11 @@
     "id" : "36",
     "superClasses" : [ "26" ]
   }, {
-    "iri" : "http://www.w3.org/2001/XMLSchema#positiveInteger",
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
     "baseIri" : "http://www.w3.org/2001/XMLSchema",
     "id" : "38",
     "label" : {
-      "IRI-based" : "positiveInteger"
+      "IRI-based" : "string"
     }
   }, {
     "iri" : "https://w3id.org/ontomim#Interaction",
@@ -858,11 +869,11 @@
     "attributes" : [ "disjointUnion" ],
     "id" : "26"
   }, {
-    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "iri" : "http://www.w3.org/2001/XMLSchema#positiveInteger",
     "baseIri" : "http://www.w3.org/2001/XMLSchema",
     "id" : "44",
     "label" : {
-      "IRI-based" : "string"
+      "IRI-based" : "positiveInteger"
     }
   }, {
     "iri" : "https://w3id.org/ontomim#Cardiotonique",
@@ -880,6 +891,11 @@
           "identifier" : "exactMatch",
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q422222",
+          "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_4551",
           "type" : "iri"
         } ]
       },
@@ -922,6 +938,11 @@
         "exactMatch" : [ {
           "identifier" : "exactMatch",
           "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_47381",
+          "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q244408",
           "type" : "iri"
         } ]
@@ -935,6 +956,11 @@
       "baseIri" : "https://w3id.org/ontomim",
       "annotations" : {
         "exactMatch" : [ {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_5855",
+          "type" : "iri"
+        }, {
           "identifier" : "exactMatch",
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q186969",
@@ -988,18 +1014,18 @@
         "fr" : "dompéridone + halopéridol"
       }
     }, {
-      "iri" : "https://w3id.org/ontomim#InteractionAcideAcetylsalicyliqueWarfarine",
-      "baseIri" : "https://w3id.org/ontomim",
-      "labels" : {
-        "IRI-based" : "InteractionAcideAcetylsalicyliqueWarfarine",
-        "fr" : "acide acétylsalicylique + warfarine"
-      }
-    }, {
       "iri" : "https://w3id.org/ontomim#InteractionDomperidoneFluconazole",
       "baseIri" : "https://w3id.org/ontomim",
       "labels" : {
         "IRI-based" : "InteractionDomperidoneFluconazole",
         "fr" : "dompéridone + fluconazole"
+      }
+    }, {
+      "iri" : "https://w3id.org/ontomim#InteractionAcideAcetylsalicyliqueWarfarine",
+      "baseIri" : "https://w3id.org/ontomim",
+      "labels" : {
+        "IRI-based" : "InteractionAcideAcetylsalicyliqueWarfarine",
+        "fr" : "acide acétylsalicylique + warfarine"
       }
     }, {
       "iri" : "https://w3id.org/ontomim#InteractionAmiodaroneCitalopram",
@@ -1073,6 +1099,11 @@
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q174723",
           "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_16714",
+          "type" : "iri"
         } ]
       },
       "labels" : {
@@ -1102,6 +1133,11 @@
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q412515",
           "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_3127",
+          "type" : "iri"
         } ]
       },
       "labels" : {
@@ -1130,6 +1166,11 @@
           "identifier" : "exactMatch",
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q388801",
+          "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_47426",
           "type" : "iri"
         } ]
       },
@@ -1189,6 +1230,11 @@
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q57055",
           "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_46195",
+          "type" : "iri"
         } ]
       },
       "labels" : {
@@ -1200,6 +1246,11 @@
       "baseIri" : "https://w3id.org/ontomim",
       "annotations" : {
         "exactMatch" : [ {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_15365",
+          "type" : "iri"
+        }, {
           "identifier" : "exactMatch",
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q18216",
@@ -1296,18 +1347,18 @@
         "fr" : "gélule"
       }
     }, {
-      "iri" : "https://w3id.org/ontomim#ComprimeEnrobeGastroResistant",
-      "baseIri" : "https://w3id.org/ontomim",
-      "labels" : {
-        "IRI-based" : "ComprimeEnrobeGastroResistant",
-        "fr" : "comprimé enrobé gastro-résistant"
-      }
-    }, {
       "iri" : "https://w3id.org/ontomim#PoudrePourSuspensionBuvable",
       "baseIri" : "https://w3id.org/ontomim",
       "labels" : {
         "IRI-based" : "PoudrePourSuspensionBuvable",
         "fr" : "poudre pour suspension buvable"
+      }
+    }, {
+      "iri" : "https://w3id.org/ontomim#ComprimeEnrobeGastroResistant",
+      "baseIri" : "https://w3id.org/ontomim",
+      "labels" : {
+        "IRI-based" : "ComprimeEnrobeGastroResistant",
+        "fr" : "comprimé enrobé gastro-résistant"
       }
     }, {
       "iri" : "https://w3id.org/ontomim#Comprime",
@@ -1388,6 +1439,11 @@
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q251347",
           "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_5613",
+          "type" : "iri"
         } ]
       },
       "labels" : {
@@ -1437,18 +1493,18 @@
         "fr" : "acide acétylsalicylique + méthotrexate"
       }
     }, {
-      "iri" : "https://w3id.org/ontomim#InteractionClarithromycineDomperidone",
-      "baseIri" : "https://w3id.org/ontomim",
-      "labels" : {
-        "IRI-based" : "InteractionClarithromycineDomperidone",
-        "fr" : "clarithromycine + dompéridone"
-      }
-    }, {
       "iri" : "https://w3id.org/ontomim#InteractionAmoxicillineMethotrexate",
       "baseIri" : "https://w3id.org/ontomim",
       "labels" : {
         "IRI-based" : "InteractionAmoxicillineMethotrexate",
         "fr" : "amoxicilline + méthotrexate"
+      }
+    }, {
+      "iri" : "https://w3id.org/ontomim#InteractionClarithromycineDomperidone",
+      "baseIri" : "https://w3id.org/ontomim",
+      "labels" : {
+        "IRI-based" : "InteractionClarithromycineDomperidone",
+        "fr" : "clarithromycine + dompéridone"
       }
     }, {
       "iri" : "https://w3id.org/ontomim#InteractionAmiodaroneDigoxine",
@@ -1542,6 +1598,11 @@
         "exactMatch" : [ {
           "identifier" : "exactMatch",
           "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_6909",
+          "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q169569",
           "type" : "iri"
         } ]
@@ -1604,6 +1665,11 @@
       "baseIri" : "https://w3id.org/ontomim",
       "annotations" : {
         "exactMatch" : [ {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_6909",
+          "type" : "iri"
+        }, {
           "identifier" : "exactMatch",
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q169569",
@@ -1678,13 +1744,6 @@
         "fr" : "citalopram + halopéridol"
       }
     }, {
-      "iri" : "https://w3id.org/ontomim#InteractionDiclofenacHeparine",
-      "baseIri" : "https://w3id.org/ontomim",
-      "labels" : {
-        "IRI-based" : "InteractionDiclofenacHeparine",
-        "fr" : "diclofénac + héparine"
-      }
-    }, {
       "iri" : "https://w3id.org/ontomim#InteractionAmiodaroneDomperidone",
       "baseIri" : "https://w3id.org/ontomim",
       "labels" : {
@@ -1692,11 +1751,11 @@
         "fr" : "amiodarone + dompéridone"
       }
     }, {
-      "iri" : "https://w3id.org/ontomim#InteractionAcideAcetylsalicyliqueClopidogrel",
+      "iri" : "https://w3id.org/ontomim#InteractionDiclofenacHeparine",
       "baseIri" : "https://w3id.org/ontomim",
       "labels" : {
-        "IRI-based" : "InteractionAcideAcetylsalicyliqueClopidogrel",
-        "fr" : "acide acétylsalicylique + clopidogrel"
+        "IRI-based" : "InteractionDiclofenacHeparine",
+        "fr" : "diclofénac + héparine"
       }
     }, {
       "iri" : "https://w3id.org/ontomim#InteractionDiclofenacIbuprofene",
@@ -1704,6 +1763,13 @@
       "labels" : {
         "IRI-based" : "InteractionDiclofenacIbuprofene",
         "fr" : "diclofénac + ibuprofène"
+      }
+    }, {
+      "iri" : "https://w3id.org/ontomim#InteractionAcideAcetylsalicyliqueClopidogrel",
+      "baseIri" : "https://w3id.org/ontomim",
+      "labels" : {
+        "IRI-based" : "InteractionAcideAcetylsalicyliqueClopidogrel",
+        "fr" : "acide acétylsalicylique + clopidogrel"
       }
     }, {
       "iri" : "https://w3id.org/ontomim#InteractionCitalopramDomperidone",
@@ -1720,18 +1786,18 @@
         "fr" : "dompéridone + halopéridol"
       }
     }, {
-      "iri" : "https://w3id.org/ontomim#InteractionAcideAcetylsalicyliqueWarfarine",
-      "baseIri" : "https://w3id.org/ontomim",
-      "labels" : {
-        "IRI-based" : "InteractionAcideAcetylsalicyliqueWarfarine",
-        "fr" : "acide acétylsalicylique + warfarine"
-      }
-    }, {
       "iri" : "https://w3id.org/ontomim#InteractionAmiodaroneCitalopram",
       "baseIri" : "https://w3id.org/ontomim",
       "labels" : {
         "IRI-based" : "InteractionAmiodaroneCitalopram",
         "fr" : "amiodarone + citalopram"
+      }
+    }, {
+      "iri" : "https://w3id.org/ontomim#InteractionAcideAcetylsalicyliqueWarfarine",
+      "baseIri" : "https://w3id.org/ontomim",
+      "labels" : {
+        "IRI-based" : "InteractionAcideAcetylsalicyliqueWarfarine",
+        "fr" : "acide acétylsalicylique + warfarine"
       }
     }, {
       "iri" : "https://w3id.org/ontomim#InteractionIbuprofeneWarfarine",
@@ -1789,6 +1855,11 @@
         "exactMatch" : [ {
           "identifier" : "exactMatch",
           "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_15365",
+          "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q18216",
           "type" : "iri"
         } ]
@@ -1805,6 +1876,11 @@
           "identifier" : "exactMatch",
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q410237",
+          "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_37941",
           "type" : "iri"
         } ]
       },
@@ -1831,6 +1907,11 @@
       "baseIri" : "https://w3id.org/ontomim",
       "annotations" : {
         "exactMatch" : [ {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_2676",
+          "type" : "iri"
+        }, {
           "identifier" : "exactMatch",
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q201928",
@@ -1895,6 +1976,11 @@
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q118551",
           "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_3732",
+          "type" : "iri"
         } ]
       },
       "labels" : {
@@ -1915,7 +2001,7 @@
       "IRI-based" : "EtatClinique",
       "fr" : "État clinique"
     },
-    "subClasses" : [ "134", "32", "135" ],
+    "subClasses" : [ "134", "31", "135" ],
     "comment" : {
       "fr" : "Situation du patient qui peut rendre un principe actif dangereux : maladie, état physiologique ou antécédent."
     },
@@ -1936,6 +2022,11 @@
           "identifier" : "exactMatch",
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q422188",
+          "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_9241",
           "type" : "iri"
         } ]
       },
@@ -1999,6 +2090,11 @@
         "exactMatch" : [ {
           "identifier" : "exactMatch",
           "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_28304",
+          "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q190016",
           "type" : "iri"
         } ]
@@ -2029,6 +2125,12 @@
           "identifier" : "exactMatch",
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q152763",
+          "type" : "iri"
+        } ],
+        "closeMatch" : [ {
+          "identifier" : "closeMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_6504",
           "type" : "iri"
         } ]
       },
@@ -2065,6 +2167,11 @@
           "identifier" : "exactMatch",
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q191521",
+          "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_9139",
           "type" : "iri"
         } ]
       },
@@ -2125,6 +2232,11 @@
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q407592",
           "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_9648",
+          "type" : "iri"
         } ]
       },
       "labels" : {
@@ -2136,6 +2248,11 @@
       "baseIri" : "https://w3id.org/ontomim",
       "annotations" : {
         "exactMatch" : [ {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_17303",
+          "type" : "iri"
+        }, {
           "identifier" : "exactMatch",
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q81225",
@@ -2164,7 +2281,8 @@
       "iri" : "https://w3id.org/ontomim#PrescriptionA",
       "baseIri" : "https://w3id.org/ontomim",
       "labels" : {
-        "IRI-based" : "PrescriptionA"
+        "IRI-based" : "PrescriptionA",
+        "fr" : "prescription A (fictive)"
       }
     }, {
       "iri" : "https://w3id.org/ontomim#PrescriptionB",
@@ -2222,7 +2340,17 @@
         "exactMatch" : [ {
           "identifier" : "exactMatch",
           "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/DINTO_DB00196",
+          "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q411478",
+          "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_46081",
           "type" : "iri"
         } ]
       },
@@ -2249,6 +2377,11 @@
       "baseIri" : "https://w3id.org/ontomim",
       "annotations" : {
         "exactMatch" : [ {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_44185",
+          "type" : "iri"
+        }, {
           "identifier" : "exactMatch",
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q422232",
@@ -2294,6 +2427,11 @@
         "exactMatch" : [ {
           "identifier" : "exactMatch",
           "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_6801",
+          "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q19484",
           "type" : "iri"
         } ]
@@ -2325,6 +2463,11 @@
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q668093",
           "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_39548",
+          "type" : "iri"
         } ]
       },
       "labels" : {
@@ -2339,6 +2482,11 @@
           "identifier" : "exactMatch",
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q670131",
+          "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_9150",
           "type" : "iri"
         } ]
       },
@@ -2369,6 +2517,11 @@
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q409672",
           "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_3723",
+          "type" : "iri"
         } ]
       },
       "labels" : {
@@ -2380,6 +2533,11 @@
       "baseIri" : "https://w3id.org/ontomim",
       "annotations" : {
         "exactMatch" : [ {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_9123",
+          "type" : "iri"
+        }, {
           "identifier" : "exactMatch",
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q407617",
@@ -2412,6 +2570,11 @@
           "identifier" : "exactMatch",
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q424238",
+          "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_31515",
           "type" : "iri"
         } ]
       },
@@ -2449,21 +2612,6 @@
         "fr" : "ZOLOFT 50 mg, gélule"
       }
     }, {
-      "iri" : "https://w3id.org/ontomim#Calciparine",
-      "baseIri" : "https://w3id.org/ontomim",
-      "annotations" : {
-        "seeAlso" : [ {
-          "identifier" : "seeAlso",
-          "language" : "undefined",
-          "value" : "https://base-donnees-publique.medicaments.gouv.fr/medicament/69636132/extrait",
-          "type" : "iri"
-        } ]
-      },
-      "labels" : {
-        "IRI-based" : "Calciparine",
-        "fr" : "CALCIPARINE 5 000 UI/0,2 mL, solution injectable en seringue préremplie (sous cutanée)"
-      }
-    }, {
       "iri" : "https://w3id.org/ontomim#Haldol",
       "baseIri" : "https://w3id.org/ontomim",
       "annotations" : {
@@ -2477,6 +2625,21 @@
       "labels" : {
         "IRI-based" : "Haldol",
         "fr" : "HALDOL 1 mg, comprimé"
+      }
+    }, {
+      "iri" : "https://w3id.org/ontomim#Calciparine",
+      "baseIri" : "https://w3id.org/ontomim",
+      "annotations" : {
+        "seeAlso" : [ {
+          "identifier" : "seeAlso",
+          "language" : "undefined",
+          "value" : "https://base-donnees-publique.medicaments.gouv.fr/medicament/69636132/extrait",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "Calciparine",
+        "fr" : "CALCIPARINE 5 000 UI/0,2 mL, solution injectable en seringue préremplie (sous cutanée)"
       }
     }, {
       "iri" : "https://w3id.org/ontomim#Flagyl",
@@ -2629,21 +2792,6 @@
         "fr" : "VALIUM 10 mg, comprimé sécable"
       }
     }, {
-      "iri" : "https://w3id.org/ontomim#Natispray",
-      "baseIri" : "https://w3id.org/ontomim",
-      "annotations" : {
-        "seeAlso" : [ {
-          "identifier" : "seeAlso",
-          "language" : "undefined",
-          "value" : "https://base-donnees-publique.medicaments.gouv.fr/medicament/60259242/extrait",
-          "type" : "iri"
-        } ]
-      },
-      "labels" : {
-        "IRI-based" : "Natispray",
-        "fr" : "NATISPRAY 0,15 mg/dose, solution pour pulvérisation buccale"
-      }
-    }, {
       "iri" : "https://w3id.org/ontomim#Cordarone",
       "baseIri" : "https://w3id.org/ontomim",
       "annotations" : {
@@ -2657,6 +2805,21 @@
       "labels" : {
         "IRI-based" : "Cordarone",
         "fr" : "CORDARONE 200 mg, comprimé sécable"
+      }
+    }, {
+      "iri" : "https://w3id.org/ontomim#Natispray",
+      "baseIri" : "https://w3id.org/ontomim",
+      "annotations" : {
+        "seeAlso" : [ {
+          "identifier" : "seeAlso",
+          "language" : "undefined",
+          "value" : "https://base-donnees-publique.medicaments.gouv.fr/medicament/60259242/extrait",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "Natispray",
+        "fr" : "NATISPRAY 0,15 mg/dose, solution pour pulvérisation buccale"
       }
     }, {
       "iri" : "https://w3id.org/ontomim#Plavix",
@@ -2809,21 +2972,6 @@
         "fr" : "VOLTARENE 50 mg, comprimé enrobé gastro-résistant"
       }
     }, {
-      "iri" : "https://w3id.org/ontomim#Zocor",
-      "baseIri" : "https://w3id.org/ontomim",
-      "annotations" : {
-        "seeAlso" : [ {
-          "identifier" : "seeAlso",
-          "language" : "undefined",
-          "value" : "https://base-donnees-publique.medicaments.gouv.fr/medicament/67037301/extrait",
-          "type" : "iri"
-        } ]
-      },
-      "labels" : {
-        "IRI-based" : "Zocor",
-        "fr" : "ZOCOR 20 mg, comprimé pelliculé"
-      }
-    }, {
       "iri" : "https://w3id.org/ontomim#Advil",
       "baseIri" : "https://w3id.org/ontomim",
       "annotations" : {
@@ -2837,6 +2985,21 @@
       "labels" : {
         "IRI-based" : "Advil",
         "fr" : "ADVIL 400 mg, comprimé enrobé"
+      }
+    }, {
+      "iri" : "https://w3id.org/ontomim#Zocor",
+      "baseIri" : "https://w3id.org/ontomim",
+      "annotations" : {
+        "seeAlso" : [ {
+          "identifier" : "seeAlso",
+          "language" : "undefined",
+          "value" : "https://base-donnees-publique.medicaments.gouv.fr/medicament/67037301/extrait",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "Zocor",
+        "fr" : "ZOCOR 20 mg, comprimé pelliculé"
       }
     }, {
       "iri" : "https://w3id.org/ontomim#DomperidoneBiogaran",
@@ -2854,21 +3017,6 @@
         "fr" : "DOMPERIDONE BIOGARAN 10 mg, comprimé pelliculé"
       }
     }, {
-      "iri" : "https://w3id.org/ontomim#Skenan",
-      "baseIri" : "https://w3id.org/ontomim",
-      "annotations" : {
-        "seeAlso" : [ {
-          "identifier" : "seeAlso",
-          "language" : "undefined",
-          "value" : "https://base-donnees-publique.medicaments.gouv.fr/medicament/61227030/extrait",
-          "type" : "iri"
-        } ]
-      },
-      "labels" : {
-        "IRI-based" : "Skenan",
-        "fr" : "SKENAN L.P. 10 mg, microgranules à libération prolongée en gélule"
-      }
-    }, {
       "iri" : "https://w3id.org/ontomim#Glucophage",
       "baseIri" : "https://w3id.org/ontomim",
       "annotations" : {
@@ -2884,19 +3032,19 @@
         "fr" : "GLUCOPHAGE 500 mg, comprimé pelliculé"
       }
     }, {
-      "iri" : "https://w3id.org/ontomim#Codoliprane",
+      "iri" : "https://w3id.org/ontomim#Skenan",
       "baseIri" : "https://w3id.org/ontomim",
       "annotations" : {
         "seeAlso" : [ {
           "identifier" : "seeAlso",
           "language" : "undefined",
-          "value" : "https://base-donnees-publique.medicaments.gouv.fr/medicament/60904643/extrait",
+          "value" : "https://base-donnees-publique.medicaments.gouv.fr/medicament/61227030/extrait",
           "type" : "iri"
         } ]
       },
       "labels" : {
-        "IRI-based" : "Codoliprane",
-        "fr" : "CODOLIPRANE 500 mg/30 mg, comprimé"
+        "IRI-based" : "Skenan",
+        "fr" : "SKENAN L.P. 10 mg, microgranules à libération prolongée en gélule"
       }
     }, {
       "iri" : "https://w3id.org/ontomim#DigoxineNativelle",
@@ -2912,6 +3060,21 @@
       "labels" : {
         "IRI-based" : "DigoxineNativelle",
         "fr" : "DIGOXINE NATIVELLE 0,25 mg, comprimé"
+      }
+    }, {
+      "iri" : "https://w3id.org/ontomim#Codoliprane",
+      "baseIri" : "https://w3id.org/ontomim",
+      "annotations" : {
+        "seeAlso" : [ {
+          "identifier" : "seeAlso",
+          "language" : "undefined",
+          "value" : "https://base-donnees-publique.medicaments.gouv.fr/medicament/60904643/extrait",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "Codoliprane",
+        "fr" : "CODOLIPRANE 500 mg/30 mg, comprimé"
       }
     }, {
       "iri" : "https://w3id.org/ontomim#Topalgic",
@@ -2946,6 +3109,11 @@
       "baseIri" : "https://w3id.org/ontomim",
       "annotations" : {
         "exactMatch" : [ {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_44185",
+          "type" : "iri"
+        }, {
           "identifier" : "exactMatch",
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q422232",
@@ -3027,18 +3195,18 @@
         "fr" : "insuffisance cardiaque"
       }
     }, {
-      "iri" : "https://w3id.org/ontomim#UlcereGastroduodenalEvolutif",
-      "baseIri" : "https://w3id.org/ontomim",
-      "labels" : {
-        "IRI-based" : "UlcereGastroduodenalEvolutif",
-        "fr" : "ulcère gastroduodénal évolutif"
-      }
-    }, {
       "iri" : "https://w3id.org/ontomim#EpisodeDepressifMajeur",
       "baseIri" : "https://w3id.org/ontomim",
       "labels" : {
         "IRI-based" : "EpisodeDepressifMajeur",
         "fr" : "épisode dépressif majeur"
+      }
+    }, {
+      "iri" : "https://w3id.org/ontomim#UlcereGastroduodenalEvolutif",
+      "baseIri" : "https://w3id.org/ontomim",
+      "labels" : {
+        "IRI-based" : "UlcereGastroduodenalEvolutif",
+        "fr" : "ulcère gastroduodénal évolutif"
       }
     }, {
       "iri" : "https://w3id.org/ontomim#InfectionBacterienne",
@@ -3055,18 +3223,18 @@
         "fr" : "infection parasitaire"
       }
     }, {
-      "iri" : "https://w3id.org/ontomim#PolyarthriteRhumatoide",
-      "baseIri" : "https://w3id.org/ontomim",
-      "labels" : {
-        "IRI-based" : "PolyarthriteRhumatoide",
-        "fr" : "polyarthrite rhumatoïde"
-      }
-    }, {
       "iri" : "https://w3id.org/ontomim#TroubleDuRythmeCardiaque",
       "baseIri" : "https://w3id.org/ontomim",
       "labels" : {
         "IRI-based" : "TroubleDuRythmeCardiaque",
         "fr" : "trouble du rythme cardiaque"
+      }
+    }, {
+      "iri" : "https://w3id.org/ontomim#PolyarthriteRhumatoide",
+      "baseIri" : "https://w3id.org/ontomim",
+      "labels" : {
+        "IRI-based" : "PolyarthriteRhumatoide",
+        "fr" : "polyarthrite rhumatoïde"
       }
     }, {
       "iri" : "https://w3id.org/ontomim#Angor",
@@ -3156,7 +3324,7 @@
     "comment" : {
       "fr" : "Maladie ou trouble de santé. Elle sert à décrire l'état du patient et les indications des principes actifs."
     },
-    "id" : "32",
+    "id" : "31",
     "superClasses" : [ "68" ]
   }, {
     "iri" : "https://w3id.org/ontomim#Antiarythmique",
@@ -3173,7 +3341,17 @@
         "exactMatch" : [ {
           "identifier" : "exactMatch",
           "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_2663",
+          "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q410061",
+          "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/DINTO_DB01118",
           "type" : "iri"
         } ]
       },
@@ -3291,7 +3469,8 @@
       "iri" : "https://w3id.org/ontomim#PatientA",
       "baseIri" : "https://w3id.org/ontomim",
       "labels" : {
-        "IRI-based" : "PatientA"
+        "IRI-based" : "PatientA",
+        "fr" : "patient A (fictif)"
       }
     }, {
       "iri" : "https://w3id.org/ontomim#PatientD",
@@ -3345,6 +3524,11 @@
           "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q210402",
           "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_49575",
+          "type" : "iri"
         } ]
       },
       "labels" : {
@@ -3372,6 +3556,11 @@
         "exactMatch" : [ {
           "identifier" : "exactMatch",
           "language" : "undefined",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_10033",
+          "type" : "iri"
+        }, {
+          "identifier" : "exactMatch",
+          "language" : "undefined",
           "value" : "http://www.wikidata.org/entity/Q113368879",
           "type" : "iri"
         } ]
@@ -3391,7 +3580,7 @@
     "id" : "30",
     "type" : "owl:objectProperty"
   }, {
-    "id" : "31",
+    "id" : "33",
     "type" : "owl:objectProperty"
   }, {
     "id" : "37",
@@ -3940,7 +4129,7 @@
     "id" : "275",
     "type" : "owl:datatypeProperty"
   }, {
-    "id" : "33",
+    "id" : "32",
     "type" : "owl:objectProperty"
   }, {
     "id" : "203",
@@ -3965,6 +4154,21 @@
     "type" : "owl:disjointWith"
   } ],
   "propertyAttribute" : [ {
+    "iri" : "https://w3id.org/ontomim#aPourIndication",
+    "inverse" : "32",
+    "baseIri" : "https://w3id.org/ontomim",
+    "range" : "31",
+    "label" : {
+      "IRI-based" : "aPourIndication",
+      "fr" : "a pour indication"
+    },
+    "domain" : "5",
+    "comment" : {
+      "fr" : "Relie un principe actif aux pathologies qu'il sert à traiter."
+    },
+    "attributes" : [ "object" ],
+    "id" : "30"
+  }, {
     "iri" : "https://w3id.org/ontomim#presenteDoublon",
     "baseIri" : "https://w3id.org/ontomim",
     "range" : "5",
@@ -3977,41 +4181,11 @@
       "fr" : "Relie une prescription au principe actif apporté par deux de ses médicaments. Déduite par règle SWRL."
     },
     "attributes" : [ "object" ],
-    "id" : "30"
-  }, {
-    "iri" : "https://w3id.org/ontomim#aPourIndication",
-    "inverse" : "33",
-    "baseIri" : "https://w3id.org/ontomim",
-    "range" : "32",
-    "label" : {
-      "IRI-based" : "aPourIndication",
-      "fr" : "a pour indication"
-    },
-    "domain" : "5",
-    "comment" : {
-      "fr" : "Relie un principe actif aux pathologies qu'il sert à traiter."
-    },
-    "attributes" : [ "object" ],
-    "id" : "31"
-  }, {
-    "iri" : "https://w3id.org/ontomim#pageThesaurus",
-    "baseIri" : "https://w3id.org/ontomim",
-    "range" : "38",
-    "label" : {
-      "IRI-based" : "pageThesaurus",
-      "fr" : "page du thésaurus"
-    },
-    "cardinality" : "1",
-    "domain" : "26",
-    "comment" : {
-      "fr" : "Page du PDF du thésaurus (septembre 2023) où figure l'entrée."
-    },
-    "attributes" : [ "functional", "datatype" ],
-    "id" : "37"
+    "id" : "33"
   }, {
     "iri" : "https://w3id.org/ontomim#conditionNiveau",
     "baseIri" : "https://w3id.org/ontomim",
-    "range" : "44",
+    "range" : "38",
     "label" : {
       "IRI-based" : "conditionNiveau",
       "fr" : "condition du niveau"
@@ -4021,7 +4195,22 @@
     "comment" : {
       "fr" : "Précise dans quel cas le niveau retenu s'applique."
     },
-    "attributes" : [ "functional", "datatype" ],
+    "attributes" : [ "datatype", "functional" ],
+    "id" : "37"
+  }, {
+    "iri" : "https://w3id.org/ontomim#pageThesaurus",
+    "baseIri" : "https://w3id.org/ontomim",
+    "range" : "44",
+    "label" : {
+      "IRI-based" : "pageThesaurus",
+      "fr" : "page du thésaurus"
+    },
+    "cardinality" : "1",
+    "domain" : "26",
+    "comment" : {
+      "fr" : "Page du PDF du thésaurus (septembre 2023) où figure l'entrée."
+    },
+    "attributes" : [ "datatype", "functional" ],
     "id" : "43"
   }, {
     "iri" : "https://w3id.org/ontomim#entreeThesaurus",
@@ -4036,7 +4225,7 @@
     "comment" : {
       "fr" : "Entrée du thésaurus de l'ANSM qui décrit l'interaction."
     },
-    "attributes" : [ "functional", "datatype" ],
+    "attributes" : [ "datatype", "functional" ],
     "id" : "45"
   }, {
     "iri" : "https://w3id.org/ontomim#aPourRisque",
@@ -4051,21 +4240,25 @@
     "comment" : {
       "fr" : "Relie une interaction au risque principal qu'elle fait courir au patient."
     },
-    "attributes" : [ "someValues", "object" ],
+    "attributes" : [ "object", "someValues" ],
     "id" : "47"
   }, {
     "range" : "51",
     "domain" : "50",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "49"
   }, {
     "iri" : "https://w3id.org/ontomim#estEtatDe",
     "baseIri" : "https://w3id.org/ontomim",
     "range" : "54",
     "label" : {
-      "IRI-based" : "estEtatDe"
+      "IRI-based" : "estEtatDe",
+      "fr" : "est un état clinique de"
     },
     "domain" : "54",
+    "comment" : {
+      "fr" : "Inverse de « a pour état clinique » : relie un état clinique aux patients qui le présentent."
+    },
     "attributes" : [ "object" ],
     "id" : "53"
   }, {
@@ -4096,7 +4289,7 @@
     "comment" : {
       "fr" : "Recommandation de l'ANSM au prescripteur."
     },
-    "attributes" : [ "functional", "datatype" ],
+    "attributes" : [ "datatype", "functional" ],
     "id" : "60"
   }, {
     "iri" : "https://w3id.org/ontomim#concernePatient",
@@ -4110,7 +4303,7 @@
     "comment" : {
       "fr" : "Relie une prescription au patient à qui elle est destinée."
     },
-    "attributes" : [ "object", "functional" ],
+    "attributes" : [ "functional", "object" ],
     "id" : "61"
   }, {
     "iri" : "https://w3id.org/ontomim#aPourFormeGalenique",
@@ -4125,7 +4318,7 @@
     "comment" : {
       "fr" : "Relie un médicament à sa forme galénique."
     },
-    "attributes" : [ "object", "functional" ],
+    "attributes" : [ "functional", "object" ],
     "id" : "63"
   }, {
     "iri" : "https://w3id.org/ontomim#aPourEtatClinique",
@@ -4147,9 +4340,13 @@
     "baseIri" : "https://w3id.org/ontomim",
     "range" : "54",
     "label" : {
-      "IRI-based" : "provoqueAllergieChez"
+      "IRI-based" : "provoqueAllergieChez",
+      "fr" : "provoque une allergie chez"
     },
     "domain" : "54",
+    "comment" : {
+      "fr" : "Inverse de « est allergique à » : relie un principe actif aux patients qui y sont allergiques."
+    },
     "attributes" : [ "object" ],
     "id" : "69"
   }, {
@@ -4164,7 +4361,7 @@
     "comment" : {
       "fr" : "Date à laquelle la prescription est rédigée."
     },
-    "attributes" : [ "functional", "datatype" ],
+    "attributes" : [ "datatype", "functional" ],
     "id" : "72"
   }, {
     "iri" : "https://w3id.org/ontomim#nomCommercial",
@@ -4178,27 +4375,27 @@
     "comment" : {
       "fr" : "Nom complet sous lequel le médicament est autorisé et vendu."
     },
-    "attributes" : [ "functional", "datatype" ],
+    "attributes" : [ "datatype", "functional" ],
     "id" : "73"
   }, {
     "range" : "76",
     "domain" : "75",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "74"
   }, {
     "range" : "18",
     "domain" : "17",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "77"
   }, {
     "range" : "18",
     "domain" : "79",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "78"
   }, {
     "range" : "18",
     "domain" : "81",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "80"
   }, {
     "iri" : "https://w3id.org/ontomim#pageThesaurus",
@@ -4212,7 +4409,7 @@
     "comment" : {
       "fr" : "Page du PDF du thésaurus (septembre 2023) où figure l'entrée."
     },
-    "attributes" : [ "functional", "datatype" ],
+    "attributes" : [ "datatype", "functional" ],
     "id" : "82"
   }, {
     "iri" : "https://w3id.org/ontomim#presenteInteraction",
@@ -4245,82 +4442,82 @@
   }, {
     "range" : "5",
     "domain" : "27",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "86"
   }, {
     "range" : "5",
     "domain" : "71",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "87"
   }, {
     "range" : "5",
     "domain" : "89",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "88"
   }, {
     "range" : "5",
     "domain" : "91",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "90"
   }, {
     "range" : "5",
     "domain" : "2",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "92"
   }, {
     "range" : "71",
     "domain" : "70",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "93"
   }, {
     "range" : "5",
     "domain" : "76",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "94"
   }, {
     "range" : "5",
     "domain" : "96",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "95"
   }, {
     "range" : "5",
     "domain" : "4",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "97"
   }, {
     "range" : "5",
     "domain" : "99",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "98"
   }, {
     "range" : "5",
     "domain" : "56",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "100"
   }, {
     "range" : "56",
     "domain" : "55",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "106"
   }, {
     "range" : "89",
     "domain" : "102",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "107"
   }, {
     "range" : "89",
     "domain" : "103",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "108"
   }, {
     "range" : "89",
     "domain" : "104",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "109"
   }, {
     "range" : "89",
     "domain" : "105",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "110"
   }, {
     "iri" : "https://w3id.org/ontomim#comporteMedicament",
@@ -4340,87 +4537,87 @@
   }, {
     "range" : "26",
     "domain" : "36",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "113"
   }, {
     "range" : "26",
     "domain" : "25",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "114"
   }, {
     "range" : "26",
     "domain" : "39",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "115"
   }, {
     "range" : "26",
     "domain" : "40",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "116"
   }, {
     "range" : "26",
     "domain" : "41",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "117"
   }, {
     "range" : "26",
     "domain" : "42",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "118"
   }, {
     "range" : "2",
     "domain" : "13",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "120"
   }, {
     "range" : "2",
     "domain" : "24",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "121"
   }, {
     "range" : "27",
     "domain" : "28",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "122"
   }, {
     "range" : "27",
     "domain" : "29",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "123"
   }, {
     "range" : "13",
     "domain" : "14",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "124"
   }, {
     "range" : "13",
     "domain" : "15",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "125"
   }, {
     "range" : "2",
     "domain" : "1",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "126"
   }, {
     "range" : "2",
     "domain" : "21",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "127"
   }, {
     "range" : "2",
     "domain" : "22",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "128"
   }, {
     "range" : "2",
     "domain" : "23",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "129"
   }, {
     "range" : "2",
     "domain" : "11",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "130"
   }, {
     "iri" : "https://w3id.org/ontomim#entreeThesaurus",
@@ -4434,7 +4631,7 @@
     "comment" : {
       "fr" : "Entrée du thésaurus de l'ANSM qui décrit l'interaction."
     },
-    "attributes" : [ "functional", "datatype" ],
+    "attributes" : [ "datatype", "functional" ],
     "id" : "131"
   }, {
     "iri" : "https://w3id.org/ontomim#presenteAllergie",
@@ -4453,21 +4650,25 @@
   }, {
     "range" : "4",
     "domain" : "6",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "137"
   }, {
     "range" : "68",
     "domain" : "19",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "138"
   }, {
     "iri" : "https://w3id.org/ontomim#estFormeDe",
     "baseIri" : "https://w3id.org/ontomim",
     "range" : "54",
     "label" : {
-      "IRI-based" : "estFormeDe"
+      "IRI-based" : "estFormeDe",
+      "fr" : "est la forme galénique de"
     },
     "domain" : "54",
+    "comment" : {
+      "fr" : "Inverse de « a pour forme galénique » : relie une forme galénique aux médicaments présentés sous cette forme."
+    },
     "attributes" : [ "object" ],
     "id" : "66"
   }, {
@@ -4476,95 +4677,99 @@
     "baseIri" : "https://w3id.org/ontomim",
     "range" : "19",
     "label" : {
-      "IRI-based" : "aPourPrescription"
+      "IRI-based" : "aPourPrescription",
+      "fr" : "a pour prescription"
     },
     "domain" : "62",
+    "comment" : {
+      "fr" : "Inverse de « concerne le patient » : relie un patient aux prescriptions qui lui sont destinées."
+    },
     "attributes" : [ "object" ],
     "id" : "139"
   }, {
     "range" : "62",
     "domain" : "68",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "140"
   }, {
     "range" : "68",
     "domain" : "64",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "141"
   }, {
     "range" : "5",
     "domain" : "20",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "142"
   }, {
     "range" : "20",
     "domain" : "19",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "143"
   }, {
     "range" : "68",
     "domain" : "26",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "144"
   }, {
     "range" : "68",
     "domain" : "65",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "145"
   }, {
     "range" : "20",
     "domain" : "26",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "146"
   }, {
     "range" : "20",
     "domain" : "65",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "148"
   }, {
     "range" : "62",
     "domain" : "20",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "149"
   }, {
     "range" : "20",
     "domain" : "64",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "150"
   }, {
     "range" : "154",
     "domain" : "153",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "152"
   }, {
     "range" : "154",
     "domain" : "132",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "155"
   }, {
     "range" : "20",
     "domain" : "68",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "156"
   }, {
     "range" : "158",
     "domain" : "153",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "157"
   }, {
     "range" : "158",
     "domain" : "132",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "159"
   }, {
     "range" : "132",
     "domain" : "153",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "160"
   }, {
     "range" : "158",
     "domain" : "154",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "161"
   }, {
     "iri" : "https://w3id.org/ontomim#presenteContreIndication",
@@ -4583,7 +4788,7 @@
   }, {
     "range" : "132",
     "domain" : "164",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "163"
   }, {
     "iri" : "https://w3id.org/ontomim#codeCIS",
@@ -4597,17 +4802,17 @@
     "comment" : {
       "fr" : "Identifiant de la spécialité dans la base de données publique des médicaments."
     },
-    "attributes" : [ "functional", "datatype" ],
+    "attributes" : [ "datatype", "functional" ],
     "id" : "165"
   }, {
     "range" : "154",
     "domain" : "164",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "166"
   }, {
     "range" : "164",
     "domain" : "153",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "167"
   }, {
     "iri" : "https://w3id.org/ontomim#dosage",
@@ -4622,12 +4827,12 @@
     "comment" : {
       "fr" : "Quantité de principe(s) actif(s) par unité de prise. Pour une association, les dosages sont séparés par « / »."
     },
-    "attributes" : [ "functional", "datatype" ],
+    "attributes" : [ "datatype", "functional" ],
     "id" : "168"
   }, {
     "range" : "62",
     "domain" : "151",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "170"
   }, {
     "iri" : "https://w3id.org/ontomim#contientPrincipeActif",
@@ -4642,22 +4847,8 @@
     "comment" : {
       "fr" : "Relie un médicament au(x) principe(s) actif(s) qu'il contient (au moins un)."
     },
-    "attributes" : [ "someValues", "object" ],
+    "attributes" : [ "object", "someValues" ],
     "id" : "171"
-  }, {
-    "iri" : "https://w3id.org/ontomim#dosage",
-    "baseIri" : "https://w3id.org/ontomim",
-    "range" : "9",
-    "label" : {
-      "IRI-based" : "dosage",
-      "fr" : "dosage"
-    },
-    "domain" : "64",
-    "comment" : {
-      "fr" : "Quantité de principe(s) actif(s) par unité de prise. Pour une association, les dosages sont séparés par « / »."
-    },
-    "attributes" : [ "functional", "datatype" ],
-    "id" : "173"
   }, {
     "iri" : "https://w3id.org/ontomim#codeATC",
     "baseIri" : "https://w3id.org/ontomim",
@@ -4671,6 +4862,20 @@
       "fr" : "Code de la classification ATC de l'OMS. Un principe actif peut en avoir plusieurs."
     },
     "attributes" : [ "datatype" ],
+    "id" : "173"
+  }, {
+    "iri" : "https://w3id.org/ontomim#dosage",
+    "baseIri" : "https://w3id.org/ontomim",
+    "range" : "9",
+    "label" : {
+      "IRI-based" : "dosage",
+      "fr" : "dosage"
+    },
+    "domain" : "64",
+    "comment" : {
+      "fr" : "Quantité de principe(s) actif(s) par unité de prise. Pour une association, les dosages sont séparés par « / »."
+    },
+    "attributes" : [ "datatype", "functional" ],
     "id" : "174"
   }, {
     "iri" : "https://w3id.org/ontomim#estAllergiqueA",
@@ -4699,16 +4904,20 @@
     "comment" : {
       "fr" : "Recommandation de l'ANSM au prescripteur."
     },
-    "attributes" : [ "functional", "datatype" ],
+    "attributes" : [ "datatype", "functional" ],
     "id" : "176"
   }, {
     "iri" : "https://w3id.org/ontomim#figureDans",
     "baseIri" : "https://w3id.org/ontomim",
     "range" : "54",
     "label" : {
-      "IRI-based" : "figureDans"
+      "IRI-based" : "figureDans",
+      "fr" : "figure dans"
     },
     "domain" : "54",
+    "comment" : {
+      "fr" : "Inverse de « comporte le médicament » : relie un médicament aux prescriptions qui le comportent."
+    },
     "attributes" : [ "object" ],
     "id" : "112"
   }, {
@@ -4724,22 +4933,22 @@
     "comment" : {
       "fr" : "Identifiant de la spécialité dans la base de données publique des médicaments."
     },
-    "attributes" : [ "functional", "datatype" ],
+    "attributes" : [ "datatype", "functional" ],
     "id" : "179"
   }, {
     "range" : "96",
     "domain" : "101",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "181"
   }, {
     "range" : "5",
     "domain" : "19",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "182"
   }, {
     "range" : "96",
     "domain" : "164",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "183"
   }, {
     "iri" : "https://w3id.org/ontomim#aPourFormeGalenique",
@@ -4754,47 +4963,47 @@
     "comment" : {
       "fr" : "Relie un médicament à sa forme galénique."
     },
-    "attributes" : [ "object", "functional" ],
+    "attributes" : [ "functional", "object" ],
     "id" : "184"
   }, {
     "range" : "96",
     "domain" : "153",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "185"
   }, {
     "range" : "96",
     "domain" : "132",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "186"
   }, {
     "range" : "5",
     "domain" : "64",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "187"
   }, {
     "range" : "96",
     "domain" : "158",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "188"
   }, {
     "range" : "64",
     "domain" : "19",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "189"
   }, {
     "range" : "96",
     "domain" : "154",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "190"
   }, {
     "range" : "62",
     "domain" : "5",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "191"
   }, {
     "range" : "62",
     "domain" : "133",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "192"
   }, {
     "iri" : "https://w3id.org/ontomim#nomDCI",
@@ -4808,52 +5017,56 @@
     "comment" : {
       "fr" : "Nom international du principe actif."
     },
-    "attributes" : [ "functional", "datatype" ],
+    "attributes" : [ "datatype", "functional" ],
     "id" : "193"
   }, {
     "iri" : "https://w3id.org/ontomim#estRisqueDe",
     "baseIri" : "https://w3id.org/ontomim",
     "range" : "54",
     "label" : {
-      "IRI-based" : "estRisqueDe"
+      "IRI-based" : "estRisqueDe",
+      "fr" : "est un risque de"
     },
     "domain" : "54",
+    "comment" : {
+      "fr" : "Inverse de « a pour risque » : relie un effet indésirable aux interactions qui le font courir."
+    },
     "attributes" : [ "object" ],
     "id" : "48"
   }, {
     "range" : "62",
     "domain" : "19",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "194"
   }, {
     "range" : "62",
     "domain" : "196",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "195"
   }, {
     "range" : "99",
     "domain" : "178",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "197"
   }, {
     "range" : "99",
     "domain" : "147",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "198"
   }, {
     "range" : "62",
     "domain" : "64",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "199"
   }, {
     "range" : "19",
     "domain" : "18",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "200"
   }, {
     "range" : "5",
     "domain" : "26",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "201"
   }, {
     "iri" : "https://w3id.org/ontomim#estImpliqueDans",
@@ -4861,15 +5074,19 @@
     "baseIri" : "https://w3id.org/ontomim",
     "range" : "26",
     "label" : {
-      "IRI-based" : "estImpliqueDans"
+      "IRI-based" : "estImpliqueDans",
+      "fr" : "est impliqué dans"
     },
     "domain" : "5",
+    "comment" : {
+      "fr" : "Inverse de « implique le principe actif » : relie un principe actif aux interactions qui le mettent en jeu."
+    },
     "attributes" : [ "object" ],
     "id" : "202"
   }, {
     "range" : "19",
     "domain" : "26",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "204"
   }, {
     "iri" : "https://w3id.org/ontomim#estContreIndiqueEnCas",
@@ -4888,152 +5105,152 @@
   }, {
     "range" : "5",
     "domain" : "65",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "206"
   }, {
     "range" : "19",
     "domain" : "65",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "207"
   }, {
     "range" : "18",
     "domain" : "119",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "208"
   }, {
     "range" : "62",
     "domain" : "26",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "209"
   }, {
     "range" : "68",
     "domain" : "134",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "210"
   }, {
     "range" : "64",
     "domain" : "26",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "211"
   }, {
     "range" : "68",
-    "domain" : "32",
-    "attributes" : [ "anonymous", "object" ],
+    "domain" : "31",
+    "attributes" : [ "object", "anonymous" ],
     "id" : "212"
   }, {
     "range" : "65",
     "domain" : "26",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "213"
   }, {
     "range" : "68",
     "domain" : "135",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "214"
   }, {
     "range" : "5",
     "domain" : "68",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "215"
   }, {
     "range" : "91",
     "domain" : "50",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "216"
   }, {
     "range" : "62",
     "domain" : "65",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "217"
   }, {
     "range" : "91",
     "domain" : "51",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "218"
   }, {
     "range" : "64",
     "domain" : "65",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "219"
   }, {
     "range" : "99",
     "domain" : "177",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "220"
   }, {
     "range" : "13",
     "domain" : "23",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "221"
   }, {
     "range" : "11",
     "domain" : "23",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "222"
   }, {
     "range" : "24",
     "domain" : "23",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "223"
   }, {
     "range" : "23",
     "domain" : "1",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "224"
   }, {
     "range" : "24",
     "domain" : "21",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "225"
   }, {
     "range" : "21",
     "domain" : "1",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "226"
   }, {
     "range" : "13",
     "domain" : "21",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "227"
   }, {
     "range" : "24",
     "domain" : "22",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "228"
   }, {
     "range" : "22",
     "domain" : "1",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "229"
   }, {
     "range" : "11",
     "domain" : "21",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "230"
   }, {
     "range" : "21",
     "domain" : "23",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "231"
   }, {
     "range" : "22",
     "domain" : "23",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "232"
   }, {
     "range" : "22",
     "domain" : "21",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "233"
   }, {
     "range" : "22",
     "domain" : "13",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "234"
   }, {
     "range" : "22",
     "domain" : "11",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "235"
   }, {
     "iri" : "https://w3id.org/ontomim#contientPrincipeActif",
@@ -5055,25 +5272,29 @@
     "baseIri" : "https://w3id.org/ontomim",
     "range" : "54",
     "label" : {
-      "IRI-based" : "estContenuDans"
+      "IRI-based" : "estContenuDans",
+      "fr" : "est contenu dans"
     },
     "domain" : "54",
+    "comment" : {
+      "fr" : "Inverse de « contient le principe actif » : relie un principe actif aux médicaments qui le contiennent."
+    },
     "attributes" : [ "object" ],
     "id" : "172"
   }, {
     "range" : "147",
     "domain" : "178",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "237"
   }, {
     "range" : "147",
     "domain" : "177",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "238"
   }, {
     "range" : "178",
     "domain" : "177",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "239"
   }, {
     "iri" : "https://w3id.org/ontomim#nomCommercial",
@@ -5088,7 +5309,7 @@
     "comment" : {
       "fr" : "Nom complet sous lequel le médicament est autorisé et vendu."
     },
-    "attributes" : [ "functional", "datatype" ],
+    "attributes" : [ "datatype", "functional" ],
     "id" : "241"
   }, {
     "iri" : "https://w3id.org/ontomim#age",
@@ -5103,7 +5324,7 @@
     "comment" : {
       "fr" : "Âge du patient ; il détermine sa tranche d'âge (Enfant, Adulte, PersonneAgee)."
     },
-    "attributes" : [ "functional", "datatype" ],
+    "attributes" : [ "datatype", "functional" ],
     "id" : "243"
   }, {
     "iri" : "https://w3id.org/ontomim#aPourRisque",
@@ -5123,12 +5344,12 @@
   }, {
     "range" : "103",
     "domain" : "102",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "245"
   }, {
     "range" : "105",
     "domain" : "102",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "246"
   }, {
     "iri" : "https://w3id.org/ontomim#effet",
@@ -5143,77 +5364,77 @@
     "comment" : {
       "fr" : "Description de l'effet de l'interaction selon le thésaurus."
     },
-    "attributes" : [ "functional", "datatype" ],
+    "attributes" : [ "datatype", "functional" ],
     "id" : "247"
   }, {
     "range" : "105",
     "domain" : "103",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "248"
   }, {
     "range" : "104",
     "domain" : "102",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "249"
   }, {
     "range" : "103",
     "domain" : "104",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "250"
   }, {
     "range" : "105",
     "domain" : "104",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "251"
   }, {
-    "range" : "32",
+    "range" : "31",
     "domain" : "134",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "252"
   }, {
     "range" : "14",
     "domain" : "15",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "253"
   }, {
     "range" : "164",
     "domain" : "101",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "254"
   }, {
     "range" : "158",
     "domain" : "101",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "255"
   }, {
     "range" : "132",
     "domain" : "101",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "256"
   }, {
     "range" : "153",
     "domain" : "101",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "257"
   }, {
     "range" : "154",
     "domain" : "101",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "258"
   }, {
     "range" : "158",
     "domain" : "164",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "259"
   }, {
     "range" : "135",
     "domain" : "134",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "260"
   }, {
     "range" : "135",
-    "domain" : "32",
-    "attributes" : [ "anonymous", "object" ],
+    "domain" : "31",
+    "attributes" : [ "object", "anonymous" ],
     "id" : "261"
   }, {
     "iri" : "https://w3id.org/ontomim#estPresenteDans",
@@ -5221,9 +5442,13 @@
     "baseIri" : "https://w3id.org/ontomim",
     "range" : "19",
     "label" : {
-      "IRI-based" : "estPresenteDans"
+      "IRI-based" : "estPresenteDans",
+      "fr" : "est présente dans"
     },
     "domain" : "26",
+    "comment" : {
+      "fr" : "Inverse de « présente l'interaction » : relie une interaction aux prescriptions dans lesquelles elle est détectée."
+    },
     "attributes" : [ "object" ],
     "id" : "262"
   }, {
@@ -5238,7 +5463,7 @@
     "comment" : {
       "fr" : "Précise dans quel cas le niveau retenu s'applique."
     },
-    "attributes" : [ "functional", "datatype" ],
+    "attributes" : [ "datatype", "functional" ],
     "id" : "263"
   }, {
     "iri" : "https://w3id.org/ontomim#comporteMedicament",
@@ -5253,7 +5478,7 @@
     "comment" : {
       "fr" : "Relie une prescription aux médicaments qu'elle contient (au moins un)."
     },
-    "attributes" : [ "someValues", "object" ],
+    "attributes" : [ "object", "someValues" ],
     "id" : "264"
   }, {
     "iri" : "https://w3id.org/ontomim#concernePatient",
@@ -5268,7 +5493,7 @@
     "comment" : {
       "fr" : "Relie une prescription au patient à qui elle est destinée."
     },
-    "attributes" : [ "object", "functional" ],
+    "attributes" : [ "functional", "object" ],
     "id" : "265"
   }, {
     "iri" : "https://w3id.org/ontomim#datePrescription",
@@ -5283,13 +5508,13 @@
     "comment" : {
       "fr" : "Date à laquelle la prescription est rédigée."
     },
-    "attributes" : [ "functional", "datatype" ],
+    "attributes" : [ "datatype", "functional" ],
     "id" : "267"
   }, {
     "iri" : "https://w3id.org/ontomim#aPourIndication",
-    "inverse" : "33",
+    "inverse" : "32",
     "baseIri" : "https://w3id.org/ontomim",
-    "range" : "32",
+    "range" : "31",
     "label" : {
       "IRI-based" : "aPourIndication",
       "fr" : "a pour indication"
@@ -5298,7 +5523,7 @@
     "comment" : {
       "fr" : "Relie un principe actif aux pathologies qu'il sert à traiter."
     },
-    "attributes" : [ "someValues", "object" ],
+    "attributes" : [ "object", "someValues" ],
     "id" : "268"
   }, {
     "iri" : "https://w3id.org/ontomim#nomDCI",
@@ -5313,7 +5538,7 @@
     "comment" : {
       "fr" : "Nom international du principe actif."
     },
-    "attributes" : [ "functional", "datatype" ],
+    "attributes" : [ "datatype", "functional" ],
     "id" : "271"
   }, {
     "iri" : "https://w3id.org/ontomim#codeATC",
@@ -5333,7 +5558,7 @@
   }, {
     "range" : "24",
     "domain" : "1",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "273"
   }, {
     "iri" : "https://w3id.org/ontomim#contreIndique",
@@ -5341,9 +5566,13 @@
     "baseIri" : "https://w3id.org/ontomim",
     "range" : "5",
     "label" : {
-      "IRI-based" : "contreIndique"
+      "IRI-based" : "contreIndique",
+      "fr" : "contre-indique"
     },
     "domain" : "68",
+    "comment" : {
+      "fr" : "Inverse de « est contre-indiqué en cas de » : relie un état clinique aux principes actifs qu'il contre-indique."
+    },
     "attributes" : [ "object" ],
     "id" : "274"
   }, {
@@ -5358,18 +5587,22 @@
     "comment" : {
       "fr" : "Description de l'effet de l'interaction selon le thésaurus."
     },
-    "attributes" : [ "functional", "datatype" ],
+    "attributes" : [ "datatype", "functional" ],
     "id" : "275"
   }, {
     "iri" : "https://w3id.org/ontomim#estTraitePar",
     "baseIri" : "https://w3id.org/ontomim",
     "range" : "54",
     "label" : {
-      "IRI-based" : "estTraitePar"
+      "IRI-based" : "estTraitePar",
+      "fr" : "est traité par"
     },
     "domain" : "54",
+    "comment" : {
+      "fr" : "Inverse de « a pour indication » : relie une pathologie aux principes actifs qui la traitent."
+    },
     "attributes" : [ "object" ],
-    "id" : "33"
+    "id" : "32"
   }, {
     "iri" : "https://w3id.org/ontomim#impliquePrincipeActif",
     "baseIri" : "https://w3id.org/ontomim",
@@ -5387,17 +5620,17 @@
   }, {
     "range" : "24",
     "domain" : "13",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "276"
   }, {
     "range" : "11",
     "domain" : "1",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "277"
   }, {
     "range" : "13",
     "domain" : "11",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "278"
   }, {
     "iri" : "https://w3id.org/ontomim#age",
@@ -5411,17 +5644,17 @@
     "comment" : {
       "fr" : "Âge du patient ; il détermine sa tranche d'âge (Enfant, Adulte, PersonneAgee)."
     },
-    "attributes" : [ "functional", "datatype" ],
+    "attributes" : [ "datatype", "functional" ],
     "id" : "279"
   }, {
     "range" : "13",
     "domain" : "1",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "280"
   }, {
     "range" : "24",
     "domain" : "11",
-    "attributes" : [ "anonymous", "object" ],
+    "attributes" : [ "object", "anonymous" ],
     "id" : "281"
   } ]
 }

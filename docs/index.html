@@ -17,7 +17,7 @@
 
 
 <!-- SCHEMA.ORG METADATA -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontomim#","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontomim#","name":"OntoMIM : ontologie des médicaments et des interactions médicamenteuses", "headline":"OntoMIM décrit 32 principes actifs courants, classés selon la classification ATC, 33 médicaments réels et 30 interactions du thésaurus de l'ANSM (septembre 2023), avec leur niveau, leur mécanisme et leur effet. Cinq règles SWRL déduisent les conflits d'une prescription (interaction, contre-indication liée à l'état du patient, allergie, doublon de principe actif) et des classes définies classent les prescriptions. Les principes actifs sont reliés à Wikidata (skos:exactMatch). Démonstration académique, à ne pas utiliser pour une décision clinique.", "datePublished":"2026-12-01", "dateModified":"2026-12-01", "version":"1.1", "license":"https://creativecommons.org/licenses/by/4.0/", "author":[{"@type":"Person","name":"Amayes MESSADENE"},{"@type":"Person","name":"Sofiane ZEROUR"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontomim#","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontomim#","name":"OntoMIM : ontologie des médicaments et des interactions médicamenteuses", "headline":"OntoMIM décrit 32 principes actifs courants, classés selon la classification ATC, 33 médicaments réels et 30 interactions du thésaurus de l'ANSM (septembre 2023), avec leur niveau, leur mécanisme et leur effet. Cinq règles SWRL déduisent les conflits d'une prescription (interaction, contre-indication liée à l'état du patient, allergie, doublon de principe actif) et des classes définies classent les prescriptions. Les principes actifs sont reliés à Wikidata, à ChEBI et à l'ontologie des interactions DINTO (skos:exactMatch). Démonstration académique, à ne pas utiliser pour une décision clinique.", "datePublished":"2026-12-01", "dateModified":"2026-12-01", "version":"1.1", "license":"https://creativecommons.org/licenses/by/4.0/", "author":[{"@type":"Person","name":"Amayes MESSADENE"},{"@type":"Person","name":"Sofiane ZEROUR"}]}</script>
 
 <script src="resources/jquery.js"></script> 
 <script src="https://cdn.jsdelivr.net/npm/marked@18.0.1/lib/marked.umd.min.js"></script> 
@@ -110,7 +110,7 @@ $(function(){
 <span>Ontology Specification Draft</span>
 </div>
 </div>     <div id="abstract"><h2>R&eacute;sum&eacute;</h2><span class="markdown">
-OntoMIM décrit 32 principes actifs courants, classés selon la classification ATC, 33 médicaments réels et 30 interactions du thésaurus de l'ANSM (septembre 2023), avec leur niveau, leur mécanisme et leur effet. Cinq règles SWRL déduisent les conflits d'une prescription (interaction, contre-indication liée à l'état du patient, allergie, doublon de principe actif) et des classes définies classent les prescriptions. Les principes actifs sont reliés à Wikidata (skos:exactMatch). Démonstration académique, à ne pas utiliser pour une décision clinique.</span>
+OntoMIM décrit 32 principes actifs courants, classés selon la classification ATC, 33 médicaments réels et 30 interactions du thésaurus de l'ANSM (septembre 2023), avec leur niveau, leur mécanisme et leur effet. Cinq règles SWRL déduisent les conflits d'une prescription (interaction, contre-indication liée à l'état du patient, allergie, doublon de principe actif) et des classes définies classent les prescriptions. Les principes actifs sont reliés à Wikidata, à ChEBI et à l'ontologie des interactions DINTO (skos:exactMatch). Démonstration académique, à ne pas utiliser pour une décision clinique.</span>
 </div>
 <div id="toc"></div>  
 
@@ -352,9 +352,7 @@ Cette ontologie a les classes et propri&eacute;t&eacute;s suivantes.</span>
       <a href="#aPourIndication" title="https://w3id.org/ontomim#aPourIndication">a pour indication</a>
    </li>
    <li>
-      <a href="#aPourPrescription" title="https://w3id.org/ontomim#aPourPrescription">
-         <span>a Pour Prescription</span>
-      </a>
+      <a href="#aPourPrescription" title="https://w3id.org/ontomim#aPourPrescription">a pour prescription</a>
    </li>
    <li>
       <a href="#aPourRisque" title="https://w3id.org/ontomim#aPourRisque">a pour risque</a>
@@ -372,31 +370,46 @@ Cette ontologie a les classes et propri&eacute;t&eacute;s suivantes.</span>
       <a href="#contientPrincipeActif" title="https://w3id.org/ontomim#contientPrincipeActif">contient le principe actif</a>
    </li>
    <li>
-      <a href="#contreIndique" title="https://w3id.org/ontomim#contreIndique">
-         <span>contre Indique</span>
-      </a>
+      <a href="#contreIndique" title="https://w3id.org/ontomim#contreIndique">contre-indique</a>
    </li>
    <li>
       <a href="#estAllergiqueA" title="https://w3id.org/ontomim#estAllergiqueA">est allergique à</a>
    </li>
    <li>
+      <a href="#estContenuDans" title="https://w3id.org/ontomim#estContenuDans">est contenu dans</a>
+   </li>
+   <li>
       <a href="#estContreIndiqueEnCas" title="https://w3id.org/ontomim#estContreIndiqueEnCas">est contre-indiqué en cas de</a>
    </li>
    <li>
-      <a href="#estImpliqueDans" title="https://w3id.org/ontomim#estImpliqueDans">
-         <span>est Implique Dans</span>
-      </a>
+      <a href="#estImpliqueDans" title="https://w3id.org/ontomim#estImpliqueDans">est impliqué dans</a>
    </li>
    <li>
-      <a href="#estPresenteDans" title="https://w3id.org/ontomim#estPresenteDans">
-         <span>est Presente Dans</span>
-      </a>
+      <a href="#estFormeDe" title="https://w3id.org/ontomim#estFormeDe">est la forme galénique de</a>
+   </li>
+   <li>
+      <a href="#estPresenteDans" title="https://w3id.org/ontomim#estPresenteDans">est présente dans</a>
+   </li>
+   <li>
+      <a href="#estTraitePar" title="https://w3id.org/ontomim#estTraitePar">est traité par</a>
+   </li>
+   <li>
+      <a href="#estRisqueDe" title="https://w3id.org/ontomim#estRisqueDe">est un risque de</a>
+   </li>
+   <li>
+      <a href="#estEtatDe" title="https://w3id.org/ontomim#estEtatDe">est un état clinique de</a>
+   </li>
+   <li>
+      <a href="#figureDans" title="https://w3id.org/ontomim#figureDans">figure dans</a>
    </li>
    <li>
       <a href="#impliquePrincipeActif" title="https://w3id.org/ontomim#impliquePrincipeActif">implique le principe actif</a>
    </li>
    <li>
       <a href="#interagitAvec" title="https://w3id.org/ontomim#interagitAvec">interagit avec</a>
+   </li>
+   <li>
+      <a href="#provoqueAllergieChez" title="https://w3id.org/ontomim#provoqueAllergieChez">provoque une allergie chez</a>
    </li>
    <li>
       <a href="#presenteInteraction" title="https://w3id.org/ontomim#presenteInteraction">présente l'interaction</a>
@@ -804,9 +817,7 @@ Cette ontologie a les classes et propri&eacute;t&eacute;s suivantes.</span>
          title="https://w3id.org/ontomim#InteractionParacetamolWarfarine">paracétamol + warfarine</a>
    </li>
    <li>
-      <a href="#PatientA" title="https://w3id.org/ontomim#PatientA">
-         <span>Patient A</span>
-      </a>
+      <a href="#PatientA" title="https://w3id.org/ontomim#PatientA">patient A (fictif)</a>
    </li>
    <li>
       <a href="#PatientB" title="https://w3id.org/ontomim#PatientB">patient B (fictif)</a>
@@ -838,9 +849,7 @@ Cette ontologie a les classes et propri&eacute;t&eacute;s suivantes.</span>
          title="https://w3id.org/ontomim#PoudrePourSuspensionBuvable">poudre pour suspension buvable</a>
    </li>
    <li>
-      <a href="#PrescriptionA" title="https://w3id.org/ontomim#PrescriptionA">
-         <span>Prescription A</span>
-      </a>
+      <a href="#PrescriptionA" title="https://w3id.org/ontomim#PrescriptionA">prescription A (fictive)</a>
    </li>
    <li>
       <a href="#PrescriptionB" title="https://w3id.org/ontomim#PrescriptionB">prescription B (fictive)</a>
@@ -1002,19 +1011,19 @@ Cette ontologie a les classes et propri&eacute;t&eacute;s suivantes.</span>
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     class="hlist">
    <li>
-      <a href="#d5e5776">R1_Interaction</a>
+      <a href="#d5e5928">R1_Interaction</a>
    </li>
    <li>
-      <a href="#d5e6242">R2_ContreIndication</a>
+      <a href="#d5e6394">R2_ContreIndication</a>
    </li>
    <li>
-      <a href="#d5e6115">R3_Allergie</a>
+      <a href="#d5e6267">R3_Allergie</a>
    </li>
    <li>
-      <a href="#d5e5967">R4_Doublon</a>
+      <a href="#d5e6119">R4_Doublon</a>
    </li>
    <li>
-      <a href="#d5e5673">R5_InteragitAvec</a>
+      <a href="#d5e5825">R5_InteragitAvec</a>
    </li>
 </ul>
 <iframe src="webvowl/index.html"></iframe> 
@@ -1024,7 +1033,7 @@ Cette ontologie a les classes et propri&eacute;t&eacute;s suivantes.</span>
 <!--DESCRIPTION SECTION-->
     <div id="description"><h2 id="desc" class="list">OntoMIM: Description <span class="backlink"> retour au <a href="#toc">sommaire</a></span></h2>
 
-<span class="markdown">Version 1.1 : IRI permanente (w3id.org), licence et métadonnées de publication. Les classes, propriétés, individus, restrictions et règles sont ceux de la version 1.0, rendue le 1er décembre 2026 (projet du Master 2 SII, module Ontologies et Web sémantique, construit avec METHONTOLOGY).</span></div>
+<span class="markdown">Version 1.1 : IRI permanente (w3id.org), licence et métadonnées de publication, libellés et commentaires des relations inverses, liens vers ChEBI et DINTO. Les axiomes logiques (classes, propriétés, individus, restrictions et règles) sont ceux de la version 1.0, rendue le 1er décembre 2026 (projet du Master 2 SII, module Ontologies et Web sémantique, construit avec METHONTOLOGY).</span></div>
    
 
 <!--CROSSREF SECTION-->
@@ -1956,7 +1965,7 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
    </dd>
    <dt>a pour membres</dt>
    <dd>
-    <a href="#PatientA" title="https://w3id.org/ontomim#PatientA">Patient A</a> <sup class="type-ni" title="Individu nommé">ni</sup>, <a href="#PatientB" title="https://w3id.org/ontomim#PatientB">patient B (fictif)</a> <sup class="type-ni" title="Individu nommé">ni</sup>, <a href="#PatientC" title="https://w3id.org/ontomim#PatientC">patient C (fictif)</a> <sup class="type-ni" title="Individu nommé">ni</sup>, <a href="#PatientD" title="https://w3id.org/ontomim#PatientD">patient D (fictif)</a> <sup class="type-ni" title="Individu nommé">ni</sup>, <a href="#PatientE" title="https://w3id.org/ontomim#PatientE">patient E (fictif)</a> <sup class="type-ni" title="Individu nommé">ni</sup>, <a href="#PatientF" title="https://w3id.org/ontomim#PatientF">patient F (fictif)</a> <sup class="type-ni" title="Individu nommé">ni</sup>
+    <a href="#PatientA" title="https://w3id.org/ontomim#PatientA">patient A (fictif)</a> <sup class="type-ni" title="Individu nommé">ni</sup>, <a href="#PatientB" title="https://w3id.org/ontomim#PatientB">patient B (fictif)</a> <sup class="type-ni" title="Individu nommé">ni</sup>, <a href="#PatientC" title="https://w3id.org/ontomim#PatientC">patient C (fictif)</a> <sup class="type-ni" title="Individu nommé">ni</sup>, <a href="#PatientD" title="https://w3id.org/ontomim#PatientD">patient D (fictif)</a> <sup class="type-ni" title="Individu nommé">ni</sup>, <a href="#PatientE" title="https://w3id.org/ontomim#PatientE">patient E (fictif)</a> <sup class="type-ni" title="Individu nommé">ni</sup>, <a href="#PatientF" title="https://w3id.org/ontomim#PatientF">patient F (fictif)</a> <sup class="type-ni" title="Individu nommé">ni</sup>
    </dd>
    <dt>est disjoint avec</dt>
    <dd>
@@ -2000,7 +2009,7 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
    </dd>
    <dt>a pour membres</dt>
    <dd>
-    <a href="#PrescriptionA" title="https://w3id.org/ontomim#PrescriptionA">Prescription A</a> <sup class="type-ni" title="Individu nommé">ni</sup>, <a href="#PrescriptionB" title="https://w3id.org/ontomim#PrescriptionB">prescription B (fictive)</a> <sup class="type-ni" title="Individu nommé">ni</sup>, <a href="#PrescriptionC" title="https://w3id.org/ontomim#PrescriptionC">prescription C (fictive)</a> <sup class="type-ni" title="Individu nommé">ni</sup>, <a href="#PrescriptionD" title="https://w3id.org/ontomim#PrescriptionD">prescription D (fictive)</a> <sup class="type-ni" title="Individu nommé">ni</sup>, <a href="#PrescriptionE" title="https://w3id.org/ontomim#PrescriptionE">prescription E (fictive)</a> <sup class="type-ni" title="Individu nommé">ni</sup>, <a href="#PrescriptionF" title="https://w3id.org/ontomim#PrescriptionF">prescription F (fictive)</a> <sup class="type-ni" title="Individu nommé">ni</sup>
+    <a href="#PrescriptionA" title="https://w3id.org/ontomim#PrescriptionA">prescription A (fictive)</a> <sup class="type-ni" title="Individu nommé">ni</sup>, <a href="#PrescriptionB" title="https://w3id.org/ontomim#PrescriptionB">prescription B (fictive)</a> <sup class="type-ni" title="Individu nommé">ni</sup>, <a href="#PrescriptionC" title="https://w3id.org/ontomim#PrescriptionC">prescription C (fictive)</a> <sup class="type-ni" title="Individu nommé">ni</sup>, <a href="#PrescriptionD" title="https://w3id.org/ontomim#PrescriptionD">prescription D (fictive)</a> <sup class="type-ni" title="Individu nommé">ni</sup>, <a href="#PrescriptionE" title="https://w3id.org/ontomim#PrescriptionE">prescription E (fictive)</a> <sup class="type-ni" title="Individu nommé">ni</sup>, <a href="#PrescriptionF" title="https://w3id.org/ontomim#PrescriptionF">prescription F (fictive)</a> <sup class="type-ni" title="Individu nommé">ni</sup>
    </dd>
    <dt>est disjoint avec</dt>
    <dd>
@@ -2391,19 +2400,26 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
  <ul class="hlist">
   <li><a href="#aPourFormeGalenique" title="https://w3id.org/ontomim#aPourFormeGalenique">a pour forme galénique</a></li>
   <li><a href="#aPourIndication" title="https://w3id.org/ontomim#aPourIndication">a pour indication</a></li>
-  <li><a href="#aPourPrescription" title="https://w3id.org/ontomim#aPourPrescription"> <span>a Pour Prescription</span> </a></li>
+  <li><a href="#aPourPrescription" title="https://w3id.org/ontomim#aPourPrescription">a pour prescription</a></li>
   <li><a href="#aPourRisque" title="https://w3id.org/ontomim#aPourRisque">a pour risque</a></li>
   <li><a href="#aPourEtatClinique" title="https://w3id.org/ontomim#aPourEtatClinique">a pour état clinique</a></li>
   <li><a href="#comporteMedicament" title="https://w3id.org/ontomim#comporteMedicament">comporte le médicament</a></li>
   <li><a href="#concernePatient" title="https://w3id.org/ontomim#concernePatient">concerne le patient</a></li>
   <li><a href="#contientPrincipeActif" title="https://w3id.org/ontomim#contientPrincipeActif">contient le principe actif</a></li>
-  <li><a href="#contreIndique" title="https://w3id.org/ontomim#contreIndique"> <span>contre Indique</span> </a></li>
+  <li><a href="#contreIndique" title="https://w3id.org/ontomim#contreIndique">contre-indique</a></li>
   <li><a href="#estAllergiqueA" title="https://w3id.org/ontomim#estAllergiqueA">est allergique à</a></li>
+  <li><a href="#estContenuDans" title="https://w3id.org/ontomim#estContenuDans">est contenu dans</a></li>
   <li><a href="#estContreIndiqueEnCas" title="https://w3id.org/ontomim#estContreIndiqueEnCas">est contre-indiqué en cas de</a></li>
-  <li><a href="#estImpliqueDans" title="https://w3id.org/ontomim#estImpliqueDans"> <span>est Implique Dans</span> </a></li>
-  <li><a href="#estPresenteDans" title="https://w3id.org/ontomim#estPresenteDans"> <span>est Presente Dans</span> </a></li>
+  <li><a href="#estImpliqueDans" title="https://w3id.org/ontomim#estImpliqueDans">est impliqué dans</a></li>
+  <li><a href="#estFormeDe" title="https://w3id.org/ontomim#estFormeDe">est la forme galénique de</a></li>
+  <li><a href="#estPresenteDans" title="https://w3id.org/ontomim#estPresenteDans">est présente dans</a></li>
+  <li><a href="#estTraitePar" title="https://w3id.org/ontomim#estTraitePar">est traité par</a></li>
+  <li><a href="#estRisqueDe" title="https://w3id.org/ontomim#estRisqueDe">est un risque de</a></li>
+  <li><a href="#estEtatDe" title="https://w3id.org/ontomim#estEtatDe">est un état clinique de</a></li>
+  <li><a href="#figureDans" title="https://w3id.org/ontomim#figureDans">figure dans</a></li>
   <li><a href="#impliquePrincipeActif" title="https://w3id.org/ontomim#impliquePrincipeActif">implique le principe actif</a></li>
   <li><a href="#interagitAvec" title="https://w3id.org/ontomim#interagitAvec">interagit avec</a></li>
+  <li><a href="#provoqueAllergieChez" title="https://w3id.org/ontomim#provoqueAllergieChez">provoque une allergie chez</a></li>
   <li><a href="#presenteInteraction" title="https://w3id.org/ontomim#presenteInteraction">présente l'interaction</a></li>
   <li><a href="#presenteDoublon" title="https://w3id.org/ontomim#presenteDoublon">présente un doublon de</a></li>
   <li><a href="#presenteAllergie" title="https://w3id.org/ontomim#presenteAllergie">présente une allergie avec</a></li>
@@ -2428,7 +2444,7 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     </dd>
     <dt>est inverse de</dt>
     <dd>
-     <a href="https://w3id.org/ontomim#estFormeDe" target="_blank" title="https://w3id.org/ontomim#estFormeDe">est Forme De</a> <sup class="type-op" title="Propriété d'objet">op</sup>
+     <a href="#estFormeDe" title="https://w3id.org/ontomim#estFormeDe">est la forme galénique de</a> <sup class="type-op" title="Propriété d'objet">op</sup>
     </dd>
    </dl>
   </div>
@@ -2451,14 +2467,17 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     </dd>
     <dt>est inverse de</dt>
     <dd>
-     <a href="https://w3id.org/ontomim#estTraitePar" target="_blank" title="https://w3id.org/ontomim#estTraitePar">est Traite Par</a> <sup class="type-op" title="Propriété d'objet">op</sup>
+     <a href="#estTraitePar" title="https://w3id.org/ontomim#estTraitePar">est traité par</a> <sup class="type-op" title="Propriété d'objet">op</sup>
     </dd>
    </dl>
   </div>
  </div>
  <div class="entity" id="aPourPrescription">
-  <h3>a Pour Prescription<sup class="type-op" title="Propriété d'objet">op</sup> <span class="backlink"> Retour à <a href="#toc">Table des matières</a> ou <a href="#objectproperties">Retour vers les propriétés d'objet</a> </span></h3>
+  <h3>a pour prescription<sup class="type-op" title="Propriété d'objet">op</sup> <span class="backlink"> Retour à <a href="#toc">Table des matières</a> ou <a href="#objectproperties">Retour vers les propriétés d'objet</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontomim#aPourPrescription</p>
+  <div class="comment">
+   <span class="markdown">Inverse de « concerne le patient » : relie un patient aux prescriptions qui lui sont destinées.</span>
+  </div>
   <div class="description">
    <dl>
     <dt>est inverse de</dt>
@@ -2486,7 +2505,7 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     </dd>
     <dt>est inverse de</dt>
     <dd>
-     <a href="https://w3id.org/ontomim#estRisqueDe" target="_blank" title="https://w3id.org/ontomim#estRisqueDe">est Risque De</a> <sup class="type-op" title="Propriété d'objet">op</sup>
+     <a href="#estRisqueDe" title="https://w3id.org/ontomim#estRisqueDe">est un risque de</a> <sup class="type-op" title="Propriété d'objet">op</sup>
     </dd>
    </dl>
   </div>
@@ -2509,7 +2528,7 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     </dd>
     <dt>est inverse de</dt>
     <dd>
-     <a href="https://w3id.org/ontomim#estEtatDe" target="_blank" title="https://w3id.org/ontomim#estEtatDe">est Etat De</a> <sup class="type-op" title="Propriété d'objet">op</sup>
+     <a href="#estEtatDe" title="https://w3id.org/ontomim#estEtatDe">est un état clinique de</a> <sup class="type-op" title="Propriété d'objet">op</sup>
     </dd>
    </dl>
   </div>
@@ -2532,7 +2551,7 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     </dd>
     <dt>est inverse de</dt>
     <dd>
-     <a href="https://w3id.org/ontomim#figureDans" target="_blank" title="https://w3id.org/ontomim#figureDans">figure Dans</a> <sup class="type-op" title="Propriété d'objet">op</sup>
+     <a href="#figureDans" title="https://w3id.org/ontomim#figureDans">figure dans</a> <sup class="type-op" title="Propriété d'objet">op</sup>
     </dd>
    </dl>
   </div>
@@ -2556,7 +2575,7 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     </dd>
     <dt>est inverse de</dt>
     <dd>
-     <a href="#aPourPrescription" title="https://w3id.org/ontomim#aPourPrescription">a Pour Prescription</a> <sup class="type-op" title="Propriété d'objet">op</sup>
+     <a href="#aPourPrescription" title="https://w3id.org/ontomim#aPourPrescription">a pour prescription</a> <sup class="type-op" title="Propriété d'objet">op</sup>
     </dd>
    </dl>
   </div>
@@ -2579,14 +2598,17 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     </dd>
     <dt>est inverse de</dt>
     <dd>
-     <a href="https://w3id.org/ontomim#estContenuDans" target="_blank" title="https://w3id.org/ontomim#estContenuDans">est Contenu Dans</a> <sup class="type-op" title="Propriété d'objet">op</sup>
+     <a href="#estContenuDans" title="https://w3id.org/ontomim#estContenuDans">est contenu dans</a> <sup class="type-op" title="Propriété d'objet">op</sup>
     </dd>
    </dl>
   </div>
  </div>
  <div class="entity" id="contreIndique">
-  <h3>contre Indique<sup class="type-op" title="Propriété d'objet">op</sup> <span class="backlink"> Retour à <a href="#toc">Table des matières</a> ou <a href="#objectproperties">Retour vers les propriétés d'objet</a> </span></h3>
+  <h3>contre-indique<sup class="type-op" title="Propriété d'objet">op</sup> <span class="backlink"> Retour à <a href="#toc">Table des matières</a> ou <a href="#objectproperties">Retour vers les propriétés d'objet</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontomim#contreIndique</p>
+  <div class="comment">
+   <span class="markdown">Inverse de « est contre-indiqué en cas de » : relie un état clinique aux principes actifs qu'il contre-indique.</span>
+  </div>
   <div class="description">
    <dl>
     <dt>est inverse de</dt>
@@ -2614,7 +2636,22 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     </dd>
     <dt>est inverse de</dt>
     <dd>
-     <a href="https://w3id.org/ontomim#provoqueAllergieChez" target="_blank" title="https://w3id.org/ontomim#provoqueAllergieChez">provoque Allergie Chez</a> <sup class="type-op" title="Propriété d'objet">op</sup>
+     <a href="#provoqueAllergieChez" title="https://w3id.org/ontomim#provoqueAllergieChez">provoque une allergie chez</a> <sup class="type-op" title="Propriété d'objet">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="estContenuDans">
+  <h3>est contenu dans<sup class="type-op" title="Propriété d'objet">op</sup> <span class="backlink"> Retour à <a href="#toc">Table des matières</a> ou <a href="#objectproperties">Retour vers les propriétés d'objet</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontomim#estContenuDans</p>
+  <div class="comment">
+   <span class="markdown">Inverse de « contient le principe actif » : relie un principe actif aux médicaments qui le contiennent.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>est inverse de</dt>
+    <dd>
+     <a href="#contientPrincipeActif" title="https://w3id.org/ontomim#contientPrincipeActif">contient le principe actif</a> <sup class="type-op" title="Propriété d'objet">op</sup>
     </dd>
    </dl>
   </div>
@@ -2637,14 +2674,17 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     </dd>
     <dt>est inverse de</dt>
     <dd>
-     <a href="#contreIndique" title="https://w3id.org/ontomim#contreIndique">contre Indique</a> <sup class="type-op" title="Propriété d'objet">op</sup>
+     <a href="#contreIndique" title="https://w3id.org/ontomim#contreIndique">contre-indique</a> <sup class="type-op" title="Propriété d'objet">op</sup>
     </dd>
    </dl>
   </div>
  </div>
  <div class="entity" id="estImpliqueDans">
-  <h3>est Implique Dans<sup class="type-op" title="Propriété d'objet">op</sup> <span class="backlink"> Retour à <a href="#toc">Table des matières</a> ou <a href="#objectproperties">Retour vers les propriétés d'objet</a> </span></h3>
+  <h3>est impliqué dans<sup class="type-op" title="Propriété d'objet">op</sup> <span class="backlink"> Retour à <a href="#toc">Table des matières</a> ou <a href="#objectproperties">Retour vers les propriétés d'objet</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontomim#estImpliqueDans</p>
+  <div class="comment">
+   <span class="markdown">Inverse de « implique le principe actif » : relie un principe actif aux interactions qui le mettent en jeu.</span>
+  </div>
   <div class="description">
    <dl>
     <dt>est inverse de</dt>
@@ -2654,14 +2694,92 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
    </dl>
   </div>
  </div>
+ <div class="entity" id="estFormeDe">
+  <h3>est la forme galénique de<sup class="type-op" title="Propriété d'objet">op</sup> <span class="backlink"> Retour à <a href="#toc">Table des matières</a> ou <a href="#objectproperties">Retour vers les propriétés d'objet</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontomim#estFormeDe</p>
+  <div class="comment">
+   <span class="markdown">Inverse de « a pour forme galénique » : relie une forme galénique aux médicaments présentés sous cette forme.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>est inverse de</dt>
+    <dd>
+     <a href="#aPourFormeGalenique" title="https://w3id.org/ontomim#aPourFormeGalenique">a pour forme galénique</a> <sup class="type-op" title="Propriété d'objet">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
  <div class="entity" id="estPresenteDans">
-  <h3>est Presente Dans<sup class="type-op" title="Propriété d'objet">op</sup> <span class="backlink"> Retour à <a href="#toc">Table des matières</a> ou <a href="#objectproperties">Retour vers les propriétés d'objet</a> </span></h3>
+  <h3>est présente dans<sup class="type-op" title="Propriété d'objet">op</sup> <span class="backlink"> Retour à <a href="#toc">Table des matières</a> ou <a href="#objectproperties">Retour vers les propriétés d'objet</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontomim#estPresenteDans</p>
+  <div class="comment">
+   <span class="markdown">Inverse de « présente l'interaction » : relie une interaction aux prescriptions dans lesquelles elle est détectée.</span>
+  </div>
   <div class="description">
    <dl>
     <dt>est inverse de</dt>
     <dd>
      <a href="#presenteInteraction" title="https://w3id.org/ontomim#presenteInteraction">présente l'interaction</a> <sup class="type-op" title="Propriété d'objet">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="estTraitePar">
+  <h3>est traité par<sup class="type-op" title="Propriété d'objet">op</sup> <span class="backlink"> Retour à <a href="#toc">Table des matières</a> ou <a href="#objectproperties">Retour vers les propriétés d'objet</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontomim#estTraitePar</p>
+  <div class="comment">
+   <span class="markdown">Inverse de « a pour indication » : relie une pathologie aux principes actifs qui la traitent.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>est inverse de</dt>
+    <dd>
+     <a href="#aPourIndication" title="https://w3id.org/ontomim#aPourIndication">a pour indication</a> <sup class="type-op" title="Propriété d'objet">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="estRisqueDe">
+  <h3>est un risque de<sup class="type-op" title="Propriété d'objet">op</sup> <span class="backlink"> Retour à <a href="#toc">Table des matières</a> ou <a href="#objectproperties">Retour vers les propriétés d'objet</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontomim#estRisqueDe</p>
+  <div class="comment">
+   <span class="markdown">Inverse de « a pour risque » : relie un effet indésirable aux interactions qui le font courir.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>est inverse de</dt>
+    <dd>
+     <a href="#aPourRisque" title="https://w3id.org/ontomim#aPourRisque">a pour risque</a> <sup class="type-op" title="Propriété d'objet">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="estEtatDe">
+  <h3>est un état clinique de<sup class="type-op" title="Propriété d'objet">op</sup> <span class="backlink"> Retour à <a href="#toc">Table des matières</a> ou <a href="#objectproperties">Retour vers les propriétés d'objet</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontomim#estEtatDe</p>
+  <div class="comment">
+   <span class="markdown">Inverse de « a pour état clinique » : relie un état clinique aux patients qui le présentent.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>est inverse de</dt>
+    <dd>
+     <a href="#aPourEtatClinique" title="https://w3id.org/ontomim#aPourEtatClinique">a pour état clinique</a> <sup class="type-op" title="Propriété d'objet">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="figureDans">
+  <h3>figure dans<sup class="type-op" title="Propriété d'objet">op</sup> <span class="backlink"> Retour à <a href="#toc">Table des matières</a> ou <a href="#objectproperties">Retour vers les propriétés d'objet</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontomim#figureDans</p>
+  <div class="comment">
+   <span class="markdown">Inverse de « comporte le médicament » : relie un médicament aux prescriptions qui le comportent.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>est inverse de</dt>
+    <dd>
+     <a href="#comporteMedicament" title="https://w3id.org/ontomim#comporteMedicament">comporte le médicament</a> <sup class="type-op" title="Propriété d'objet">op</sup>
     </dd>
    </dl>
   </div>
@@ -2684,7 +2802,7 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     </dd>
     <dt>est inverse de</dt>
     <dd>
-     <a href="#estImpliqueDans" title="https://w3id.org/ontomim#estImpliqueDans">est Implique Dans</a> <sup class="type-op" title="Propriété d'objet">op</sup>
+     <a href="#estImpliqueDans" title="https://w3id.org/ontomim#estImpliqueDans">est impliqué dans</a> <sup class="type-op" title="Propriété d'objet">op</sup>
     </dd>
    </dl>
   </div>
@@ -2709,6 +2827,21 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
    </dl>
   </div>
  </div>
+ <div class="entity" id="provoqueAllergieChez">
+  <h3>provoque une allergie chez<sup class="type-op" title="Propriété d'objet">op</sup> <span class="backlink"> Retour à <a href="#toc">Table des matières</a> ou <a href="#objectproperties">Retour vers les propriétés d'objet</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontomim#provoqueAllergieChez</p>
+  <div class="comment">
+   <span class="markdown">Inverse de « est allergique à » : relie un principe actif aux patients qui y sont allergiques.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>est inverse de</dt>
+    <dd>
+     <a href="#estAllergiqueA" title="https://w3id.org/ontomim#estAllergiqueA">est allergique à</a> <sup class="type-op" title="Propriété d'objet">op</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
  <div class="entity" id="presenteInteraction">
   <h3>présente l'interaction<sup class="type-op" title="Propriété d'objet">op</sup> <span class="backlink"> Retour à <a href="#toc">Table des matières</a> ou <a href="#objectproperties">Retour vers les propriétés d'objet</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontomim#presenteInteraction</p>
@@ -2727,7 +2860,7 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     </dd>
     <dt>est inverse de</dt>
     <dd>
-     <a href="#estPresenteDans" title="https://w3id.org/ontomim#estPresenteDans">est Presente Dans</a> <sup class="type-op" title="Propriété d'objet">op</sup>
+     <a href="#estPresenteDans" title="https://w3id.org/ontomim#estPresenteDans">est présente dans</a> <sup class="type-op" title="Propriété d'objet">op</sup>
     </dd>
    </dl>
   </div>
@@ -3150,7 +3283,7 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
   <li><a href="#Novatrex" title="https://w3id.org/ontomim#Novatrex">NOVATREX 2,5 mg, comprimé</a></li>
   <li><a href="#Paracetamol" title="https://w3id.org/ontomim#Paracetamol">paracétamol</a></li>
   <li><a href="#InteractionParacetamolWarfarine" title="https://w3id.org/ontomim#InteractionParacetamolWarfarine">paracétamol + warfarine</a></li>
-  <li><a href="#PatientA" title="https://w3id.org/ontomim#PatientA"> <span>Patient A</span> </a></li>
+  <li><a href="#PatientA" title="https://w3id.org/ontomim#PatientA">patient A (fictif)</a></li>
   <li><a href="#PatientB" title="https://w3id.org/ontomim#PatientB">patient B (fictif)</a></li>
   <li><a href="#PatientC" title="https://w3id.org/ontomim#PatientC">patient C (fictif)</a></li>
   <li><a href="#PatientD" title="https://w3id.org/ontomim#PatientD">patient D (fictif)</a></li>
@@ -3160,7 +3293,7 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
   <li><a href="#PolyarthriteRhumatoide" title="https://w3id.org/ontomim#PolyarthriteRhumatoide">polyarthrite rhumatoïde</a></li>
   <li><a href="#PoudrePourSolutionBuvable" title="https://w3id.org/ontomim#PoudrePourSolutionBuvable">poudre pour solution buvable</a></li>
   <li><a href="#PoudrePourSuspensionBuvable" title="https://w3id.org/ontomim#PoudrePourSuspensionBuvable">poudre pour suspension buvable</a></li>
-  <li><a href="#PrescriptionA" title="https://w3id.org/ontomim#PrescriptionA"> <span>Prescription A</span> </a></li>
+  <li><a href="#PrescriptionA" title="https://w3id.org/ontomim#PrescriptionA">prescription A (fictive)</a></li>
   <li><a href="#PrescriptionB" title="https://w3id.org/ontomim#PrescriptionB">prescription B (fictive)</a></li>
   <li><a href="#PrescriptionC" title="https://w3id.org/ontomim#PrescriptionC">prescription C (fictive)</a></li>
   <li><a href="#PrescriptionD" title="https://w3id.org/ontomim#PrescriptionD">prescription D (fictive)</a></li>
@@ -3254,6 +3387,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
    </dd>
    <dd>
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"acide acétylsalicylique"</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_15365" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_15365">C H E B I 15365</a> <sup class="type-ep" title>ep</sup>
    </dd>
    <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q18216" target="_blank" title="http://www.wikidata.org/entity/Q18216">Q18216</a> <sup class="type-ep" title>ep</sup>
@@ -3461,6 +3597,12 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"amiodarone"</span>
    </dd>
    <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_2663" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_2663">C H E B I 2663</a> <sup class="type-ep" title>ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/DINTO_DB01118" target="_blank" title="http://purl.obolibrary.org/obo/DINTO_DB01118">D I N T O D B01118</a> <sup class="type-ep" title>ep</sup>
+   </dd>
+   <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q410061" target="_blank" title="http://www.wikidata.org/entity/Q410061">Q410061</a> <sup class="type-ep" title>ep</sup>
    </dd>
   </dl>
@@ -3633,6 +3775,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"amoxicilline"</span>
    </dd>
    <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_2676" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_2676">C H E B I 2676</a> <sup class="type-ep" title>ep</sup>
+   </dd>
+   <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q201928" target="_blank" title="http://www.wikidata.org/entity/Q201928">Q201928</a> <sup class="type-ep" title>ep</sup>
    </dd>
   </dl>
@@ -3747,6 +3892,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"atorvastatine"</span>
    </dd>
    <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_39548" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_39548">C H E B I 39548</a> <sup class="type-ep" title>ep</sup>
+   </dd>
+   <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q668093" target="_blank" title="http://www.wikidata.org/entity/Q668093">Q668093</a> <sup class="type-ep" title>ep</sup>
    </dd>
   </dl>
@@ -3768,6 +3916,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
    </dd>
    <dd>
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"bisoprolol"</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_3127" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_3127">C H E B I 3127</a> <sup class="type-ep" title>ep</sup>
    </dd>
    <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q412515" target="_blank" title="http://www.wikidata.org/entity/Q412515">Q412515</a> <sup class="type-ep" title>ep</sup>
@@ -3891,6 +4042,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
    </dd>
    <dd>
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"citalopram"</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_3723" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_3723">C H E B I 3723</a> <sup class="type-ep" title>ep</sup>
    </dd>
    <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q409672" target="_blank" title="http://www.wikidata.org/entity/Q409672">Q409672</a> <sup class="type-ep" title>ep</sup>
@@ -4044,6 +4198,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"clarithromycine"</span>
    </dd>
    <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_3732" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_3732">C H E B I 3732</a> <sup class="type-ep" title>ep</sup>
+   </dd>
+   <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q118551" target="_blank" title="http://www.wikidata.org/entity/Q118551">Q118551</a> <sup class="type-ep" title>ep</sup>
    </dd>
   </dl>
@@ -4175,6 +4332,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"clopidogrel"</span>
    </dd>
    <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_37941" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_37941">C H E B I 37941</a> <sup class="type-ep" title>ep</sup>
+   </dd>
+   <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q410237" target="_blank" title="http://www.wikidata.org/entity/Q410237">Q410237</a> <sup class="type-ep" title>ep</sup>
    </dd>
   </dl>
@@ -4231,6 +4391,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
    </dd>
    <dd>
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"codéine"</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_16714" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_16714">C H E B I 16714</a> <sup class="type-ep" title>ep</sup>
    </dd>
    <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q174723" target="_blank" title="http://www.wikidata.org/entity/Q174723">Q174723</a> <sup class="type-ep" title>ep</sup>
@@ -4394,6 +4557,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"diazépam"</span>
    </dd>
    <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_49575" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_49575">C H E B I 49575</a> <sup class="type-ep" title>ep</sup>
+   </dd>
+   <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q210402" target="_blank" title="http://www.wikidata.org/entity/Q210402">Q210402</a> <sup class="type-ep" title>ep</sup>
    </dd>
   </dl>
@@ -4468,6 +4634,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
    </dd>
    <dd>
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"diclofénac"</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_47381" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_47381">C H E B I 47381</a> <sup class="type-ep" title>ep</sup>
    </dd>
    <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q244408" target="_blank" title="http://www.wikidata.org/entity/Q244408">Q244408</a> <sup class="type-ep" title>ep</sup>
@@ -4567,6 +4736,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
    </dd>
    <dd>
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"digoxine"</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_4551" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_4551">C H E B I 4551</a> <sup class="type-ep" title>ep</sup>
    </dd>
    <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q422222" target="_blank" title="http://www.wikidata.org/entity/Q422222">Q422222</a> <sup class="type-ep" title>ep</sup>
@@ -4671,6 +4843,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
    </dd>
    <dd>
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"dompéridone"</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_31515" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_31515">C H E B I 31515</a> <sup class="type-ep" title>ep</sup>
    </dd>
    <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q424238" target="_blank" title="http://www.wikidata.org/entity/Q424238">Q424238</a> <sup class="type-ep" title>ep</sup>
@@ -4822,6 +4997,12 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"fluconazole"</span>
    </dd>
    <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_46081" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_46081">C H E B I 46081</a> <sup class="type-ep" title>ep</sup>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/DINTO_DB00196" target="_blank" title="http://purl.obolibrary.org/obo/DINTO_DB00196">D I N T O D B00196</a> <sup class="type-ep" title>ep</sup>
+   </dd>
+   <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q411478" target="_blank" title="http://www.wikidata.org/entity/Q411478">Q411478</a> <sup class="type-ep" title>ep</sup>
    </dd>
   </dl>
@@ -4878,6 +5059,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
    </dd>
    <dd>
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"furosémide"</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_47426" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_47426">C H E B I 47426</a> <sup class="type-ep" title>ep</sup>
    </dd>
    <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q388801" target="_blank" title="http://www.wikidata.org/entity/Q388801">Q388801</a> <sup class="type-ep" title>ep</sup>
@@ -5030,6 +5214,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"halopéridol"</span>
    </dd>
    <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_5613" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_5613">C H E B I 5613</a> <sup class="type-ep" title>ep</sup>
+   </dd>
+   <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q251347" target="_blank" title="http://www.wikidata.org/entity/Q251347">Q251347</a> <sup class="type-ep" title>ep</sup>
    </dd>
   </dl>
@@ -5093,6 +5280,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"héparine"</span>
    </dd>
    <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_28304" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_28304">C H E B I 28304</a> <sup class="type-ep" title>ep</sup>
+   </dd>
+   <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q190016" target="_blank" title="http://www.wikidata.org/entity/Q190016">Q190016</a> <sup class="type-ep" title>ep</sup>
    </dd>
   </dl>
@@ -5135,6 +5325,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
    </dd>
    <dd>
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"ibuprofène"</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_5855" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_5855">C H E B I 5855</a> <sup class="type-ep" title>ep</sup>
    </dd>
    <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q186969" target="_blank" title="http://www.wikidata.org/entity/Q186969">Q186969</a> <sup class="type-ep" title>ep</sup>
@@ -5342,6 +5535,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"lithium"</span>
    </dd>
    <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#closeMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#closeMatch">close Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_6504" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_6504">C H E B I 6504</a> <sup class="type-ep" title>ep</sup>
+   </dd>
+   <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q152763" target="_blank" title="http://www.wikidata.org/entity/Q152763">Q152763</a> <sup class="type-ep" title>ep</sup>
    </dd>
   </dl>
@@ -5419,6 +5615,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"metformine"</span>
    </dd>
    <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_6801" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_6801">C H E B I 6801</a> <sup class="type-ep" title>ep</sup>
+   </dd>
+   <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q19484" target="_blank" title="http://www.wikidata.org/entity/Q19484">Q19484</a> <sup class="type-ep" title>ep</sup>
    </dd>
   </dl>
@@ -5456,6 +5655,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
    </dd>
    <dd>
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"morphine"</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_17303" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_17303">C H E B I 17303</a> <sup class="type-ep" title>ep</sup>
    </dd>
    <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q81225" target="_blank" title="http://www.wikidata.org/entity/Q81225">Q81225</a> <sup class="type-ep" title>ep</sup>
@@ -5502,6 +5704,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"méthotrexate"</span>
    </dd>
    <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_44185" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_44185">C H E B I 44185</a> <sup class="type-ep" title>ep</sup>
+   </dd>
+   <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q422232" target="_blank" title="http://www.wikidata.org/entity/Q422232">Q422232</a> <sup class="type-ep" title>ep</sup>
    </dd>
   </dl>
@@ -5532,6 +5737,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
    </dd>
    <dd>
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"métronidazole"</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_6909" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_6909">C H E B I 6909</a> <sup class="type-ep" title>ep</sup>
    </dd>
    <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q169569" target="_blank" title="http://www.wikidata.org/entity/Q169569">Q169569</a> <sup class="type-ep" title>ep</sup>
@@ -5625,6 +5833,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"paracétamol"</span>
    </dd>
    <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_46195" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_46195">C H E B I 46195</a> <sup class="type-ep" title>ep</sup>
+   </dd>
+   <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q57055" target="_blank" title="http://www.wikidata.org/entity/Q57055">Q57055</a> <sup class="type-ep" title>ep</sup>
    </dd>
   </dl>
@@ -5662,7 +5873,7 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
   </dl>
  </div>
  <div class="entity" id="PatientA">
-  <h3>Patient A<sup class="type-ni" title="Individu nommé">ni</sup> <span class="backlink"> Retour à <a href="#toc">Table des matières</a> ou <a href="#namedindividuals">Retour vers l'individu nommé</a> </span></h3>
+  <h3>patient A (fictif)<sup class="type-ni" title="Individu nommé">ni</sup> <span class="backlink"> Retour à <a href="#toc">Table des matières</a> ou <a href="#namedindividuals">Retour vers l'individu nommé</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontomim#PatientA</p>
   <dl class="description">
    <dt>appartient à</dt>
@@ -5817,7 +6028,7 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
   </dl>
  </div>
  <div class="entity" id="PrescriptionA">
-  <h3>Prescription A<sup class="type-ni" title="Individu nommé">ni</sup> <span class="backlink"> Retour à <a href="#toc">Table des matières</a> ou <a href="#namedindividuals">Retour vers l'individu nommé</a> </span></h3>
+  <h3>prescription A (fictive)<sup class="type-ni" title="Individu nommé">ni</sup> <span class="backlink"> Retour à <a href="#toc">Table des matières</a> ou <a href="#namedindividuals">Retour vers l'individu nommé</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontomim#PrescriptionA</p>
   <dl class="description">
    <dt>appartient à</dt>
@@ -5832,7 +6043,7 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     <a href="#comporteMedicament" title="https://w3id.org/ontomim#comporteMedicament">comporte le médicament</a> <sup class="type-op" title="Propriété d'objet">op</sup> <a href="#Coumadine" title="https://w3id.org/ontomim#Coumadine">COUMADINE 5 mg, comprimé sécable</a> <sup class="type-ni" title="Individu nommé">ni</sup>
    </dd>
    <dd>
-    <a href="#concernePatient" title="https://w3id.org/ontomim#concernePatient">concerne le patient</a> <sup class="type-op" title="Propriété d'objet">op</sup> <a href="#PatientA" title="https://w3id.org/ontomim#PatientA">Patient A</a> <sup class="type-ni" title="Individu nommé">ni</sup>
+    <a href="#concernePatient" title="https://w3id.org/ontomim#concernePatient">concerne le patient</a> <sup class="type-op" title="Propriété d'objet">op</sup> <a href="#PatientA" title="https://w3id.org/ontomim#PatientA">patient A (fictif)</a> <sup class="type-ni" title="Individu nommé">ni</sup>
    </dd>
    <dd>
     <a href="#datePrescription" title="https://w3id.org/ontomim#datePrescription">date de prescription</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"2026-11-20"^^<a href="http://www.w3.org/2001/XMLSchema#date" target="_blank" title="http://www.w3.org/2001/XMLSchema#date">date</a> </span>
@@ -5968,6 +6179,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
    </dd>
    <dd>
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"ramipril"</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_8774" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_8774">C H E B I 8774</a> <sup class="type-ep" title>ep</sup>
    </dd>
    <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q412666" target="_blank" title="http://www.wikidata.org/entity/Q412666">Q412666</a> <sup class="type-ep" title>ep</sup>
@@ -6122,6 +6336,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"sertraline"</span>
    </dd>
    <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_9123" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_9123">C H E B I 9123</a> <sup class="type-ep" title>ep</sup>
+   </dd>
+   <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q407617" target="_blank" title="http://www.wikidata.org/entity/Q407617">Q407617</a> <sup class="type-ep" title>ep</sup>
    </dd>
   </dl>
@@ -6218,6 +6435,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"sildénafil"</span>
    </dd>
    <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_9139" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_9139">C H E B I 9139</a> <sup class="type-ep" title>ep</sup>
+   </dd>
+   <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q191521" target="_blank" title="http://www.wikidata.org/entity/Q191521">Q191521</a> <sup class="type-ep" title>ep</sup>
    </dd>
   </dl>
@@ -6280,6 +6500,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
    </dd>
    <dd>
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"simvastatine"</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_9150" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_9150">C H E B I 9150</a> <sup class="type-ep" title>ep</sup>
    </dd>
    <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q670131" target="_blank" title="http://www.wikidata.org/entity/Q670131">Q670131</a> <sup class="type-ep" title>ep</sup>
@@ -6358,6 +6581,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
    </dd>
    <dd>
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"spironolactone"</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_9241" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_9241">C H E B I 9241</a> <sup class="type-ep" title>ep</sup>
    </dd>
    <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q422188" target="_blank" title="http://www.wikidata.org/entity/Q422188">Q422188</a> <sup class="type-ep" title>ep</sup>
@@ -6507,6 +6733,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"tramadol"</span>
    </dd>
    <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_9648" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_9648">C H E B I 9648</a> <sup class="type-ep" title>ep</sup>
+   </dd>
+   <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q407592" target="_blank" title="http://www.wikidata.org/entity/Q407592">Q407592</a> <sup class="type-ep" title>ep</sup>
    </dd>
   </dl>
@@ -6580,6 +6809,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
    </dd>
    <dd>
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"trinitrine"</span>
+   </dd>
+   <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_28787" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_28787">C H E B I 28787</a> <sup class="type-ep" title>ep</sup>
    </dd>
    <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q162867" target="_blank" title="http://www.wikidata.org/entity/Q162867">Q162867</a> <sup class="type-ep" title>ep</sup>
@@ -6739,6 +6971,9 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
     <a href="#nomDCI" title="https://w3id.org/ontomim#nomDCI">nom DCI</a> <sup class="type-dp" title="Propriété de donnée">dp</sup> <span class="literal">"warfarine"</span>
    </dd>
    <dd>
+    <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://purl.obolibrary.org/obo/CHEBI_10033" target="_blank" title="http://purl.obolibrary.org/obo/CHEBI_10033">C H E B I 10033</a> <sup class="type-ep" title>ep</sup>
+   </dd>
+   <dd>
     <a href="http://www.w3.org/2004/02/skos/core#exactMatch" target="_blank" title="http://www.w3.org/2004/02/skos/core#exactMatch">exact Match</a> <sup class="type-ap" title="Annotation de propriété">ap</sup> <a href="http://www.wikidata.org/entity/Q113368879" target="_blank" title="http://www.wikidata.org/entity/Q113368879">Q113368879</a> <sup class="type-ep" title>ep</sup>
    </dd>
   </dl>
@@ -6854,41 +7089,41 @@ Cette section donne les d&eacute;tails de chaque classe et propri&eacute;t&eacut
 </div><div xmlns="" xmlns:widoco="https://w3id.org/widoco/vocab#" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="swrlrules">
  <h3 id="swrlrules" class="list">SWRL rules</h3>
  <ul class="hlist">
-  <li><a href="#d5e5776">R1_Interaction</a></li>
-  <li><a href="#d5e6242">R2_ContreIndication</a></li>
-  <li><a href="#d5e6115">R3_Allergie</a></li>
-  <li><a href="#d5e5967">R4_Doublon</a></li>
-  <li><a href="#d5e5673">R5_InteragitAvec</a></li>
+  <li><a href="#d5e5928">R1_Interaction</a></li>
+  <li><a href="#d5e6394">R2_ContreIndication</a></li>
+  <li><a href="#d5e6267">R3_Allergie</a></li>
+  <li><a href="#d5e6119">R4_Doublon</a></li>
+  <li><a href="#d5e5825">R5_InteragitAvec</a></li>
  </ul>
- <div class="entity" id="d5e5776">
+ <div class="entity" id="d5e5928">
   <h3>R1_Interaction<span class="backlink">back to <a href="#toc">ToC</a> or <a href="#swrlrules">SWRL ToC</a> </span></h3>
   <p>Une prescription présente une interaction si deux de ses médicaments apportent deux principes actifs différents qu'une même interaction implique.
    <br>
    <br>
    <a href="#comporteMedicament" title="https://w3id.org/ontomim#comporteMedicament">comporte le médicament</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?p,?m1) , <a href="#comporteMedicament" title="https://w3id.org/ontomim#comporteMedicament">comporte le médicament</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?p,?m2) , <a href="#contientPrincipeActif" title="https://w3id.org/ontomim#contientPrincipeActif">contient le principe actif</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?m1,?a) , <a href="#contientPrincipeActif" title="https://w3id.org/ontomim#contientPrincipeActif">contient le principe actif</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?m2,?b) , DifferentFrom(?a,?b) , <a href="#impliquePrincipeActif" title="https://w3id.org/ontomim#impliquePrincipeActif">implique le principe actif</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?i,?a) , <a href="#impliquePrincipeActif" title="https://w3id.org/ontomim#impliquePrincipeActif">implique le principe actif</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?i,?b) -&gt; <a href="#presenteInteraction" title="https://w3id.org/ontomim#presenteInteraction">présente l'interaction</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?p,?i)</p>
  </div>
- <div class="entity" id="d5e6242">
+ <div class="entity" id="d5e6394">
   <h3>R2_ContreIndication<span class="backlink">back to <a href="#toc">ToC</a> or <a href="#swrlrules">SWRL ToC</a> </span></h3>
   <p>Une prescription présente une contre-indication si l'un de ses médicaments contient un principe actif contre-indiqué dans un état clinique du patient.
    <br>
    <br>
    <a href="#concernePatient" title="https://w3id.org/ontomim#concernePatient">concerne le patient</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?p,?pt) , <a href="#aPourEtatClinique" title="https://w3id.org/ontomim#aPourEtatClinique">a pour état clinique</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?pt,?e) , <a href="#comporteMedicament" title="https://w3id.org/ontomim#comporteMedicament">comporte le médicament</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?p,?m) , <a href="#contientPrincipeActif" title="https://w3id.org/ontomim#contientPrincipeActif">contient le principe actif</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?m,?a) , <a href="#estContreIndiqueEnCas" title="https://w3id.org/ontomim#estContreIndiqueEnCas">est contre-indiqué en cas de</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?a,?e) -&gt; <a href="#presenteContreIndication" title="https://w3id.org/ontomim#presenteContreIndication">présente une contre-indication avec</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?p,?m)</p>
  </div>
- <div class="entity" id="d5e6115">
+ <div class="entity" id="d5e6267">
   <h3>R3_Allergie<span class="backlink">back to <a href="#toc">ToC</a> or <a href="#swrlrules">SWRL ToC</a> </span></h3>
   <p>Une prescription présente une allergie si l'un de ses médicaments contient un principe actif auquel le patient est allergique.
    <br>
    <br>
    <a href="#concernePatient" title="https://w3id.org/ontomim#concernePatient">concerne le patient</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?p,?pt) , <a href="#estAllergiqueA" title="https://w3id.org/ontomim#estAllergiqueA">est allergique à</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?pt,?a) , <a href="#comporteMedicament" title="https://w3id.org/ontomim#comporteMedicament">comporte le médicament</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?p,?m) , <a href="#contientPrincipeActif" title="https://w3id.org/ontomim#contientPrincipeActif">contient le principe actif</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?m,?a) -&gt; <a href="#presenteAllergie" title="https://w3id.org/ontomim#presenteAllergie">présente une allergie avec</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?p,?m)</p>
  </div>
- <div class="entity" id="d5e5967">
+ <div class="entity" id="d5e6119">
   <h3>R4_Doublon<span class="backlink">back to <a href="#toc">ToC</a> or <a href="#swrlrules">SWRL ToC</a> </span></h3>
   <p>Une prescription présente un doublon si deux médicaments différents apportent le même principe actif.
    <br>
    <br>
    <a href="#comporteMedicament" title="https://w3id.org/ontomim#comporteMedicament">comporte le médicament</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?p,?m1) , <a href="#comporteMedicament" title="https://w3id.org/ontomim#comporteMedicament">comporte le médicament</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?p,?m2) , DifferentFrom(?m1,?m2) , <a href="#contientPrincipeActif" title="https://w3id.org/ontomim#contientPrincipeActif">contient le principe actif</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?m1,?a) , <a href="#contientPrincipeActif" title="https://w3id.org/ontomim#contientPrincipeActif">contient le principe actif</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?m2,?a) -&gt; <a href="#presenteDoublon" title="https://w3id.org/ontomim#presenteDoublon">présente un doublon de</a> <sup class="type-op" title="Propriété d'objet">op</sup>(?p,?a)</p>
  </div>
- <div class="entity" id="d5e5673">
+ <div class="entity" id="d5e5825">
   <h3>R5_InteragitAvec<span class="backlink">back to <a href="#toc">ToC</a> or <a href="#swrlrules">SWRL ToC</a> </span></h3>
   <p>Deux principes actifs différents impliqués dans une même interaction interagissent l'un avec l'autre.
    <br>

@@ -1427,6 +1427,9 @@
   "@id" : "http://www.w3.org/2002/07/owl#differentFrom",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ]
 }, {
+  "@id" : "http://www.w3.org/2004/02/skos/core#closeMatch",
+  "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
+}, {
   "@id" : "http://www.w3.org/2004/02/skos/core#exactMatch",
   "@type" : [ "http://www.w3.org/2002/07/owl#AnnotationProperty" ]
 }, {
@@ -1434,10 +1437,10 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#Ontology" ],
   "http://purl.org/dc/terms/abstract" : [ {
     "@language" : "en",
-    "@value" : "OntoMIM describes 32 common active ingredients classified according to the ATC classification, 33 real medicinal products and 30 drug-drug interactions from the French ANSM thesaurus (September 2023), with their severity, mechanism and effect. Five SWRL rules infer the conflicts of a prescription (interaction, contraindication related to the patient's condition, allergy, duplicate active ingredient) and defined classes classify prescriptions. Active ingredients are linked to Wikidata (skos:exactMatch). Academic demonstration: not intended for clinical decision-making."
+    "@value" : "OntoMIM describes 32 common active ingredients classified according to the ATC classification, 33 real medicinal products and 30 drug-drug interactions from the French ANSM thesaurus (September 2023), with their severity, mechanism and effect. Five SWRL rules infer the conflicts of a prescription (interaction, contraindication related to the patient's condition, allergy, duplicate active ingredient) and defined classes classify prescriptions. Active ingredients are linked to Wikidata, ChEBI and the DINTO drug-drug interaction ontology (skos:exactMatch). Academic demonstration: not intended for clinical decision-making."
   }, {
     "@language" : "fr",
-    "@value" : "OntoMIM décrit 32 principes actifs courants, classés selon la classification ATC, 33 médicaments réels et 30 interactions du thésaurus de l'ANSM (septembre 2023), avec leur niveau, leur mécanisme et leur effet. Cinq règles SWRL déduisent les conflits d'une prescription (interaction, contre-indication liée à l'état du patient, allergie, doublon de principe actif) et des classes définies classent les prescriptions. Les principes actifs sont reliés à Wikidata (skos:exactMatch). Démonstration académique, à ne pas utiliser pour une décision clinique."
+    "@value" : "OntoMIM décrit 32 principes actifs courants, classés selon la classification ATC, 33 médicaments réels et 30 interactions du thésaurus de l'ANSM (septembre 2023), avec leur niveau, leur mécanisme et leur effet. Cinq règles SWRL déduisent les conflits d'une prescription (interaction, contre-indication liée à l'état du patient, allergie, doublon de principe actif) et des classes définies classent les prescriptions. Les principes actifs sont reliés à Wikidata, à ChEBI et à l'ontologie des interactions DINTO (skos:exactMatch). Démonstration académique, à ne pas utiliser pour une décision clinique."
   } ],
   "http://purl.org/dc/terms/bibliographicCitation" : [ {
     "@value" : "MESSADENE A., ZEROUR S. OntoMIM : ontologie des médicaments et des interactions médicamenteuses, version 1.1. Projet de Master 2 SII, 2026. https://w3id.org/ontomim"
@@ -1452,7 +1455,7 @@
   } ],
   "http://purl.org/dc/terms/description" : [ {
     "@language" : "fr",
-    "@value" : "Version 1.1 : IRI permanente (w3id.org), licence et métadonnées de publication. Les classes, propriétés, individus, restrictions et règles sont ceux de la version 1.0, rendue le 1er décembre 2026 (projet du Master 2 SII, module Ontologies et Web sémantique, construit avec METHONTOLOGY)."
+    "@value" : "Version 1.1 : IRI permanente (w3id.org), licence et métadonnées de publication, libellés et commentaires des relations inverses, liens vers ChEBI et DINTO. Les axiomes logiques (classes, propriétés, individus, restrictions et règles) sont ceux de la version 1.0, rendue le 1er décembre 2026 (projet du Master 2 SII, module Ontologies et Web sémantique, construit avec METHONTOLOGY)."
   } ],
   "http://purl.org/dc/terms/issued" : [ {
     "@value" : "2026-12-01"
@@ -1512,6 +1515,8 @@
     "@value" : "acide acétylsalicylique"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_15365"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q18216"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -1634,6 +1639,10 @@
     "@value" : "amiodarone"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_2663"
+  }, {
+    "@id" : "http://purl.obolibrary.org/obo/DINTO_DB01118"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q410061"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -1661,6 +1670,8 @@
     "@value" : "amoxicilline"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_2676"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q201928"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -1996,6 +2007,8 @@
     "@value" : "atorvastatine"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_39548"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q668093"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -2046,6 +2059,8 @@
     "@value" : "bisoprolol"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_3127"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q412515"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -2148,6 +2163,8 @@
     "@value" : "citalopram"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_3723"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q409672"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -2229,6 +2246,8 @@
     "@value" : "clarithromycine"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_3732"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q118551"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -2251,6 +2270,8 @@
     "@value" : "clopidogrel"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_37941"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q410237"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -2278,6 +2299,8 @@
     "@value" : "codéine"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_16714"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q174723"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -2509,6 +2532,8 @@
     "@value" : "diazépam"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_49575"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q210402"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -2536,6 +2561,8 @@
     "@value" : "diclofénac"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_47381"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q244408"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -2571,6 +2598,8 @@
     "@value" : "digoxine"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_4551"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q422222"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -2696,6 +2725,8 @@
     "@value" : "dompéridone"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_31515"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q424238"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -2870,6 +2901,10 @@
     "@value" : "fluconazole"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_46081"
+  }, {
+    "@id" : "http://purl.obolibrary.org/obo/DINTO_DB00196"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q411478"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -2903,6 +2938,8 @@
     "@value" : "furosémide"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_47426"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q388801"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -3023,6 +3060,8 @@
     "@value" : "halopéridol"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_5613"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q251347"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -3045,6 +3084,8 @@
     "@value" : "héparine"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_28304"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q190016"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -3107,6 +3148,8 @@
     "@value" : "ibuprofène"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_5855"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q186969"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -4429,6 +4472,9 @@
     "@language" : "fr",
     "@value" : "lithium"
   } ],
+  "http://www.w3.org/2004/02/skos/core#closeMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_6504"
+  } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
     "@id" : "http://www.wikidata.org/entity/Q152763"
   } ],
@@ -4503,6 +4549,8 @@
     "@value" : "metformine"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_6801"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q19484"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -4534,6 +4582,8 @@
     "@value" : "méthotrexate"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_44185"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q422232"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -4571,6 +4621,8 @@
     "@value" : "métronidazole"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_6909"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q169569"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -4607,6 +4659,8 @@
     "@value" : "morphine"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_17303"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q81225"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -4724,6 +4778,8 @@
     "@value" : "paracétamol"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_46195"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q57055"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -4782,6 +4838,10 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
   "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
     "@id" : "https://w3id.org/ontomim#Patient"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "fr",
+    "@value" : "patient A (fictif)"
   } ],
   "https://w3id.org/ontomim#age" : [ {
     "@type" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
@@ -4982,6 +5042,10 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
   "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
     "@id" : "https://w3id.org/ontomim#Prescription"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "fr",
+    "@value" : "prescription A (fictive)"
   } ],
   "https://w3id.org/ontomim#comporteMedicament" : [ {
     "@id" : "https://w3id.org/ontomim#Advil"
@@ -5231,6 +5295,8 @@
     "@value" : "ramipril"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_8774"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q412666"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -5328,6 +5394,8 @@
     "@value" : "sertraline"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_9123"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q407617"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -5350,6 +5418,8 @@
     "@value" : "sildénafil"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_9139"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q191521"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -5372,6 +5442,8 @@
     "@value" : "simvastatine"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_9150"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q670131"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -5447,6 +5519,8 @@
     "@value" : "spironolactone"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_9241"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q422188"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -5684,6 +5758,8 @@
     "@value" : "tramadol"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_9648"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q407592"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -5767,6 +5843,8 @@
     "@value" : "trinitrine"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_28787"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q162867"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -5937,6 +6015,8 @@
     "@value" : "warfarine"
   } ],
   "http://www.w3.org/2004/02/skos/core#exactMatch" : [ {
+    "@id" : "http://purl.obolibrary.org/obo/CHEBI_10033"
+  }, {
     "@id" : "http://www.wikidata.org/entity/Q113368879"
   } ],
   "https://w3id.org/ontomim#aPourIndication" : [ {
@@ -6100,6 +6180,14 @@
 }, {
   "@id" : "https://w3id.org/ontomim#aPourPrescription",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "fr",
+    "@value" : "Inverse de « concerne le patient » : relie un patient aux prescriptions qui lui sont destinées."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "fr",
+    "@value" : "a pour prescription"
+  } ],
   "http://www.w3.org/2002/07/owl#inverseOf" : [ {
     "@id" : "https://w3id.org/ontomim#concernePatient"
   } ]
@@ -6268,6 +6356,14 @@
 }, {
   "@id" : "https://w3id.org/ontomim#contreIndique",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "fr",
+    "@value" : "Inverse de « est contre-indiqué en cas de » : relie un état clinique aux principes actifs qu'il contre-indique."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "fr",
+    "@value" : "contre-indique"
+  } ],
   "http://www.w3.org/2002/07/owl#inverseOf" : [ {
     "@id" : "https://w3id.org/ontomim#estContreIndiqueEnCas"
   } ]
@@ -6361,7 +6457,15 @@
   } ]
 }, {
   "@id" : "https://w3id.org/ontomim#estContenuDans",
-  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ]
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "fr",
+    "@value" : "Inverse de « contient le principe actif » : relie un principe actif aux médicaments qui le contiennent."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "fr",
+    "@value" : "est contenu dans"
+  } ]
 }, {
   "@id" : "https://w3id.org/ontomim#estContreIndiqueEnCas",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
@@ -6381,31 +6485,87 @@
   } ]
 }, {
   "@id" : "https://w3id.org/ontomim#estEtatDe",
-  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ]
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "fr",
+    "@value" : "Inverse de « a pour état clinique » : relie un état clinique aux patients qui le présentent."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "fr",
+    "@value" : "est un état clinique de"
+  } ]
 }, {
   "@id" : "https://w3id.org/ontomim#estFormeDe",
-  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ]
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "fr",
+    "@value" : "Inverse de « a pour forme galénique » : relie une forme galénique aux médicaments présentés sous cette forme."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "fr",
+    "@value" : "est la forme galénique de"
+  } ]
 }, {
   "@id" : "https://w3id.org/ontomim#estImpliqueDans",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "fr",
+    "@value" : "Inverse de « implique le principe actif » : relie un principe actif aux interactions qui le mettent en jeu."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "fr",
+    "@value" : "est impliqué dans"
+  } ],
   "http://www.w3.org/2002/07/owl#inverseOf" : [ {
     "@id" : "https://w3id.org/ontomim#impliquePrincipeActif"
   } ]
 }, {
   "@id" : "https://w3id.org/ontomim#estPresenteDans",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "fr",
+    "@value" : "Inverse de « présente l'interaction » : relie une interaction aux prescriptions dans lesquelles elle est détectée."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "fr",
+    "@value" : "est présente dans"
+  } ],
   "http://www.w3.org/2002/07/owl#inverseOf" : [ {
     "@id" : "https://w3id.org/ontomim#presenteInteraction"
   } ]
 }, {
   "@id" : "https://w3id.org/ontomim#estRisqueDe",
-  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ]
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "fr",
+    "@value" : "Inverse de « a pour risque » : relie un effet indésirable aux interactions qui le font courir."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "fr",
+    "@value" : "est un risque de"
+  } ]
 }, {
   "@id" : "https://w3id.org/ontomim#estTraitePar",
-  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ]
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "fr",
+    "@value" : "Inverse de « a pour indication » : relie une pathologie aux principes actifs qui la traitent."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "fr",
+    "@value" : "est traité par"
+  } ]
 }, {
   "@id" : "https://w3id.org/ontomim#figureDans",
-  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ]
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "fr",
+    "@value" : "Inverse de « comporte le médicament » : relie un médicament aux prescriptions qui le comportent."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "fr",
+    "@value" : "figure dans"
+  } ]
 }, {
   "@id" : "https://w3id.org/ontomim#impliquePrincipeActif",
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
@@ -6561,7 +6721,15 @@
   } ]
 }, {
   "@id" : "https://w3id.org/ontomim#provoqueAllergieChez",
-  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ]
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "fr",
+    "@value" : "Inverse de « est allergique à » : relie un principe actif aux patients qui y sont allergiques."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "fr",
+    "@value" : "provoque une allergie chez"
+  } ]
 }, {
   "@id" : "urn:swrl:var#a",
   "@type" : [ "http://www.w3.org/2003/11/swrl#Variable" ]
